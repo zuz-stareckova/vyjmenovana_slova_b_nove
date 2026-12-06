@@ -179,7 +179,7 @@
     <!-- 1. STANOVIŠTĚ: KOMNATA ZRCADEL -->
     <div class="screen" id="screen-room1">
       <div class="floating-header">
-        <h2>1. Komnata zrcadel (<span id="r1-progress">1</span>/4)</h2>
+        <h2>1. Komnata zrcadel (<span id="r1-progress">1</span>/10)</h2>
         <p>Klikni na zrcadlo se slovem, které významem patří do věty.</p>
       </div>
 
@@ -211,31 +211,21 @@
       </div>
     </div>
 
-    <!-- 2. STANOVIŠTĚ: SKŘÍŇKA S PŘÍBUZNÝMI SLOVY -->
+    <!-- 2. STANOVIŠTĚ: TRUHLIČKY POKLADŮ -->
     <div class="screen" id="screen-room2">
       <div class="floating-header">
-        <h2>2. Skříňka s příbuznými slovy</h2>
+        <h2>2. Truhličky pokladů</h2>
         <p>
-          Klikni pouze na <strong>4 kartičky</strong>, které jsou příbuzné k
-          vyjmenovaným slovům po B (píšou se s tvrdým Y)!
+          Roztřiď kartičky do správných
+          <strong>truhliček podle příbuznosti</strong>. Chytáky hoď do koše!
         </p>
       </div>
 
-      <div class="chest-counter">
-        <img
-          src="icon_box.png"
-          alt="Truhla"
-          style="width: 52px; height: 52px; border-radius: 12px"
-          onerror="fixImage(this, 'icon_box', '🧰')"
-        />
-        Uloženo v truhličce: <span id="r2-count">0</span> / 4
-      </div>
-
-      <div class="cards-area" id="r2-cards"></div>
+      <div id="r2-chests-container" class="r2-chests-wrapper"></div>
 
       <div class="floating-footer">
         <span id="r2-feedback" style="font-weight: 700; font-size: 1.05rem"
-          >Pozor na chytáky od slova BÍLÝ!</span
+          >Klikni na kartičku a pak na truhličku (nebo ji přetáhni)!</span
         >
         <button
           class="btn"
@@ -248,26 +238,21 @@
       </div>
     </div>
 
-    <!-- 3. STANOVIŠTĚ: BLUDIŠTĚ V KNIHOVNĚ -->
+    <!-- 3. STANOVIŠTĚ: HRADNÍ BLUDIŠTĚ -->
     <div class="screen" id="screen-room3">
       <div class="floating-header">
-        <h2>3. Bludiště v knihovně</h2>
+        <h2>3. Hradní bludiště</h2>
         <p>
-          Doplň správné písmeno (I nebo Y) a doveď detektiva skrz 5 kroků
-          bludištěm. Chyba tě vrátí o krok zpět!
+          Vyber vždy <strong>pravopisně správnou větu</strong> a doveď
+          královskou korunu bludištěm až ke krystalu!
         </p>
       </div>
 
-      <div class="maze-track" id="maze-track"></div>
-
-      <div class="maze-card">
-        <div class="maze-sentence" id="r3-sentence">Načítám...</div>
-        <div class="maze-options" id="r3-options"></div>
-      </div>
+      <div id="r3-maze-container" class="r3-maze-wrapper"></div>
 
       <div class="floating-footer">
         <span id="r3-feedback" style="font-weight: 700; font-size: 1.05rem"
-          >Zvol správné písmeno!</span
+          >Pozor – chybný krok tě vrátí o jedno políčko zpět!</span
         >
         <button
           class="btn"
@@ -285,20 +270,17 @@
       <div class="floating-header">
         <h2>4. Detektivní lupa</h2>
         <p>
-          Skřítek Chybík napsal dopis a udělal v něm
-          <strong>4 pravopisné chyby</strong>. Klikni v textu přímo na chybná
-          slova!
+          Skřítek Chybík napsal <strong>3 dopisy</strong> a v každém udělal
+          <strong>4 pravopisné chyby</strong>. Klikni na chybná slova a dopis
+          zkontroluj!
         </p>
       </div>
 
-      <div class="parchment-letter">
-        <div class="stars-bar" id="r4-stars">☆ ☆ ☆ ☆</div>
-        <div id="r4-text"></div>
-      </div>
+      <div id="r4-book-container" class="r4-book-wrapper"></div>
 
       <div class="floating-footer">
         <span id="r4-feedback" style="font-weight: 700; font-size: 1.05rem"
-          >Nalezeno chyb: <span id="r4-count">0</span> / 4</span
+          >Pozor na chytáky jako bílý, bidlo nebo nabít!</span
         >
         <button
           class="btn"
@@ -311,32 +293,21 @@
       </div>
     </div>
 
-    <!-- 5. STANOVIŠTĚ: KOUZELNÁ VÁHA -->
+    <!-- 5. STANOVIŠTĚ: HRADNÍ VÁHA MOUDROSTI -->
     <div class="screen" id="screen-room5">
       <div class="floating-header">
-        <h2>5. Kouzelná váha (<span id="r5-progress">1</span>/3)</h2>
+        <h2>5. Hradní váha moudrosti</h2>
         <p>
-          Vyber správnou odpověď na hádanku, polož zlaté závaží na misku a vyvaž
-          kouzelnou váhu!
+          Rozlušti <strong>5 hádanek</strong> a polož na misku váhy správné
+          závaží, aby se váha vyrovnala!
         </p>
       </div>
 
-      <div class="scale-box">
-        <div style="margin-bottom: 14px" id="r5-scale-icon">
-          <img
-            src="icon_scale.png"
-            alt="Váha"
-            style="width: 115px; height: 115px; border-radius: 22px"
-            onerror="fixImage(this, 'icon_scale', '⚖️')"
-          />
-        </div>
-        <div class="riddle-text" id="r5-riddle">Načítám hádanku...</div>
-        <div class="riddle-options" id="r5-options"></div>
-      </div>
+      <div id="r5-scale-container" class="r5-scale-wrapper"></div>
 
       <div class="floating-footer">
         <span id="r5-feedback" style="font-weight: 700; font-size: 1.05rem"
-          >Vyřeš všechny 3 hádanky!</span
+          >Vyber správnou odpověď a vyvaž misky vah!</span
         >
         <button
           class="btn"

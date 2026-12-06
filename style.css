@@ -160,11 +160,13 @@ body {
 /* OBRAZOVKY */
 .screen {
   flex: 1;
+  min-height: 0;
+  overflow: hidden;
   display: none;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  padding: 24px 20px;
+  padding: 10px 16px;
   background-size: cover;
   background-position: center;
   position: relative;
@@ -228,23 +230,24 @@ body {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--glass-border);
-  border-radius: 24px;
-  padding: 14px 32px;
+  border-radius: 20px;
+  padding: 8px 24px;
   text-align: center;
   max-width: 780px;
   width: 100%;
   box-shadow: var(--shadow-soft);
+  flex-shrink: 0;
 }
 
 .floating-header h2 {
-  margin: 0 0 4px 0;
+  margin: 0 0 2px 0;
   color: var(--gold);
-  font-size: 1.65rem;
+  font-size: 1.4rem;
 }
 
 .floating-header p {
   margin: 0;
-  font-size: 1.05rem;
+  font-size: 0.95rem;
   color: #e2e8f0;
 }
 
@@ -254,16 +257,17 @@ body {
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--glass-border);
   border-radius: 50px;
-  padding: 10px 28px;
+  padding: 8px 22px;
   text-align: center;
-  min-height: 54px;
+  min-height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 16px;
+  gap: 14px;
   flex-wrap: wrap;
   box-shadow: var(--shadow-soft);
-  margin-bottom: 6px;
+  margin-bottom: 2px;
+  flex-shrink: 0;
 }
 
 /* TLAČÍTKO */
@@ -379,13 +383,13 @@ body {
 }
 
 .story-pill {
-  background: rgba(15, 23, 42, 0.82);
-  backdrop-filter: blur(16px);
+  background: rgba(15, 23, 42, 0.52);
+  backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 32px;
-  padding: 32px 36px;
-  max-width: 580px;
+  padding: 28px 34px;
+  max-width: 540px;
   flex: 1;
   min-width: 310px;
   text-align: center;
@@ -461,13 +465,13 @@ body {
 #screen-map {
   background-color: #12100e;
   justify-content: center;
-  padding: 16px;
+  padding: 8px 16px;
 }
 
 .map-board {
   position: relative;
   width: 100%;
-  max-width: 1200px;
+  max-width: min(1200px, calc((100vh - 135px) * 16 / 9));
   aspect-ratio: 16 / 9;
   background-image: url("mapa.jpg"), url("mapa.jpeg"), url("mapa.png");
   background-size: cover;
@@ -499,86 +503,58 @@ body {
 .map-pin {
   position: absolute;
   transform: translate(-50%, -50%);
-  background: rgba(15, 23, 42, 0.84);
-  backdrop-filter: blur(10px);
-  border: 2px solid rgba(56, 189, 248, 0.75);
-  border-radius: 24px;
-  padding: 10px 12px 12px;
-  width: 185px;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  border: 2px solid rgba(56, 189, 248, 0.85);
+  border-radius: 16px;
+  padding: 3px 3px 5px;
+  width: auto;
+  max-width: 150px;
   text-align: center;
   cursor: pointer;
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.6);
   transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
   z-index: 10;
   display: flex;
   flex-direction: column;
   align-items: center;
-}
-
-.map-pin:hover {
-  transform: translate(-50%, -56%) scale(1.08);
-  border-color: var(--gold);
-  background: rgba(30, 41, 59, 0.94);
-  z-index: 20;
-}
-
-.map-pin.done {
-  border-color: var(--success);
-  background: rgba(6, 78, 59, 0.88);
+  gap: 3px;
 }
 
 .map-pin.chest {
   border-color: var(--gold);
-  background: rgba(120, 53, 15, 0.9);
-  width: 205px;
-}
-
-.pin-badge {
-  position: absolute;
-  top: -11px;
-  right: -6px;
-  background: #0284c7;
-  color: #fff;
-  font-weight: 800;
-  padding: 3px 12px;
-  border-radius: 50px;
-  font-size: 0.78rem;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
-  z-index: 2;
-}
-
-.map-pin.done .pin-badge {
-  background: #059669;
-}
-.map-pin.chest .pin-badge {
-  background: #d97706;
+  background: rgba(120, 53, 15, 0.55);
+  width: auto;
+  max-width: 164px;
 }
 
 .pin-img {
-  width: 124px;
-  height: 124px;
+  width: 144px;
+  height: 144px;
   object-fit: cover;
-  border-radius: 20px;
-  margin-top: -18px;
-  margin-bottom: 8px;
-  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.65));
-  transition: transform 0.25s ease;
+  border-radius: 14px;
+  margin: 0;
+  display: block;
+  flex-shrink: 0;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.55));
 }
 
 .map-pin.chest .pin-img {
-  width: 136px;
-  height: 136px;
-}
-
-.map-pin:hover .pin-img {
-  transform: scale(1.07);
+  width: 158px;
+  height: 158px;
 }
 
 .pin-title {
-  font-size: 1rem;
+  background: none;
+  border: none;
+  padding: 0 4px;
+  font-size: 0.8rem;
   font-weight: 800;
   color: #fff;
-  line-height: 1.2;
+  line-height: 1.1;
+  white-space: normal;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
 }
 
 #node-1 {
@@ -748,124 +724,93 @@ body {
   gap: 12px;
 }
 
-/* STANOVIŠTĚ 3 - BLUDIŠTĚ V KNIHOVNĚ */
-.maze-track {
+/* === MINIHRA 3: HRADNÍ BLUDIŠTĚ === */
+.r3-maze-wrapper {
+  width: 100%;
+  max-width: 1040px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.maze-layout {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 14px;
-  background: rgba(15, 23, 42, 0.85);
-  backdrop-filter: blur(12px);
-  padding: 12px 26px;
-  border-radius: 50px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  box-shadow: var(--shadow-soft);
-}
-
-.maze-step {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.12);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.15rem;
-  font-weight: 800;
-  transition: all 0.3s ease;
-}
-
-.maze-step.active {
-  background: var(--gold);
-  color: #0f172a;
-  transform: scale(1.22);
-  box-shadow: 0 0 15px rgba(251, 191, 36, 0.7);
-}
-
-.maze-step.passed {
-  background: var(--success);
-  color: #064e3b;
-}
-
-.maze-card {
-  background: rgba(15, 23, 42, 0.86);
-  backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 28px;
-  padding: 28px 36px;
-  text-align: center;
-  max-width: 680px;
-  box-shadow: var(--shadow-soft);
-}
-
-.maze-sentence {
-  font-size: 1.5rem;
-  font-weight: 700;
-  margin-bottom: 22px;
-}
-.maze-options {
-  display: flex;
   justify-content: center;
   gap: 24px;
-}
-.letter-btn {
-  width: 82px;
-  height: 82px;
-  font-size: 2.2rem;
-  border-radius: 22px;
-  border: none;
-  background: linear-gradient(180deg, #60a5fa, #2563eb);
-  color: #fff;
-  cursor: pointer;
-  box-shadow:
-    0 6px 0 #1e40af,
-    0 12px 24px rgba(0, 0, 0, 0.45);
-  transition: all 0.15s ease;
-}
-.letter-btn:hover {
-  transform: translateY(-3px);
-  background: linear-gradient(180deg, #fbbf24, #d97706);
-  box-shadow: 0 6px 0 #92400e;
+  width: 100%;
+  flex-wrap: wrap;
 }
 
-/* STANOVIŠTĚ 4 - DETEKTIVNÍ LUPA */
-.parchment-letter {
-  background: rgba(255, 251, 235, 0.96);
-  color: #292524;
-  border-radius: 26px;
-  padding: 28px 36px;
-  max-width: 720px;
-  font-size: 1.35rem;
-  line-height: 1.9;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+.maze-svg-board {
+  width: 280px;
+  height: 280px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.65));
 }
 
-.clickable-word {
-  padding: 2px 7px;
-  border-radius: 10px;
-  cursor: pointer;
-  transition: all 0.2s;
-  font-weight: 700;
+.maze-controls-card {
+  background: rgba(15, 23, 42, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 2px solid rgba(251, 191, 36, 0.45);
+  border-radius: 24px;
+  padding: 20px 24px;
+  max-width: 560px;
+  flex: 1;
+  min-width: 300px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
 }
 
-.clickable-word:hover {
-  background: rgba(251, 191, 36, 0.35);
-}
-.clickable-word.fixed {
-  background: #bbf7d0;
-  color: #166534;
+.step-counter {
+  display: inline-block;
+  background: rgba(251, 191, 36, 0.2);
+  border: 1px solid #fbbf24;
+  color: #fde047;
   font-weight: 800;
-  cursor: default;
-}
-.clickable-word.wrong-click {
-  animation: shake 0.35s;
-  background: #fecaca;
+  font-size: 0.9rem;
+  padding: 4px 14px;
+  border-radius: 50px;
+  margin-bottom: 10px;
 }
 
-.stars-bar {
-  font-size: 1.7rem;
-  margin-bottom: 12px;
-  text-align: center;
+.maze-prompt {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #f8fafc;
+  margin: 0 0 14px 0;
+}
+
+.maze-signs-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.maze-sign-btn {
+  background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%);
+  color: #1e1b18;
+  border: 2px solid #d97706;
+  border-radius: 16px;
+  padding: 13px 18px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #b45309;
+  transition:
+    transform 0.15s ease,
+    filter 0.15s ease;
+}
+
+.maze-sign-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.04);
+}
+
+.maze-sign-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #b45309;
 }
 
 /* STANOVIŠTĚ 5 - KOUZELNÁ VÁHA */
@@ -1112,4 +1057,325 @@ body {
   .no-print {
     display: none !important;
   }
+}
+
+/* === MINIHRA 2: 5 TRUHLIČEK + KOŠ === */
+.r2-chests-wrapper {
+  width: 100%;
+  max-width: 1120px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.r2-status {
+  text-align: center;
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50px;
+  padding: 5px 18px;
+  font-size: 0.92rem;
+  color: #f8fafc;
+  align-self: center;
+}
+
+.drag-words-pool {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 18px;
+  padding: 10px 14px;
+  min-height: 48px;
+}
+
+.drag-card {
+  background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%);
+  color: #1e1b18;
+  border: 2px solid #d97706;
+  border-radius: 12px;
+  padding: 5px 12px;
+  font-weight: 800;
+  font-size: 0.95rem;
+  cursor: grab;
+  user-select: none;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.drag-card:hover {
+  transform: translateY(-2px);
+}
+
+.drag-card.selected-card {
+  background: #f59e0b;
+  color: #fff;
+  border-color: #fff;
+  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.55);
+}
+
+.five-chests-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+.chest-mini {
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(8px);
+  border: 2px solid rgba(251, 191, 36, 0.55);
+  border-radius: 18px;
+  padding: 8px 6px;
+  text-align: center;
+  min-height: 138px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.chest-mini h4 {
+  margin: 4px 0;
+  font-size: 0.88rem;
+  color: #fde047;
+  font-weight: 800;
+}
+
+.chest-img-mini {
+  width: 46px;
+  height: 46px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.chest-items {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.sorted-badge {
+  background: rgba(16, 185, 129, 0.25);
+  border: 1px solid #34d399;
+  color: #ecfdf5;
+  border-radius: 8px;
+  padding: 2px 7px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.trap-zone {
+  background: rgba(127, 29, 29, 0.45);
+  backdrop-filter: blur(8px);
+  border: 2px dashed rgba(248, 113, 113, 0.7);
+  border-radius: 16px;
+  padding: 8px 14px;
+  text-align: center;
+  cursor: pointer;
+  min-height: 46px;
+}
+
+.trap-header {
+  font-size: 0.88rem;
+  color: #fecaca;
+}
+
+.trap-badge {
+  background: rgba(239, 68, 68, 0.3);
+  border: 1px solid #f87171;
+  color: #fef2f2;
+  border-radius: 8px;
+  padding: 2px 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.chest-dropzone.drag-over {
+  border-color: #38bdf8;
+  background: rgba(30, 58, 138, 0.65);
+  transform: scale(1.02);
+}
+
+.r2-done-box {
+  background: rgba(15, 23, 42, 0.8);
+  border: 2px solid #34d399;
+  border-radius: 20px;
+  padding: 20px;
+  text-align: center;
+  color: #fff;
+  font-size: 1.1rem;
+}
+
+/* === MINIHRA 4: DETEKTIVNÍ LUPA (DOPISY) === */
+.r4-book-wrapper {
+  width: 100%;
+  max-width: 860px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.r4-status {
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  border-radius: 50px;
+  padding: 5px 18px;
+  font-size: 0.95rem;
+  color: #f8fafc;
+}
+
+.book-page {
+  background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+  color: #1e1b18;
+  border: 3px solid #d97706;
+  border-radius: 20px;
+  padding: 20px 26px;
+  font-size: 1.25rem;
+  line-height: 2;
+  box-shadow:
+    inset 0 0 24px rgba(180, 83, 9, 0.18),
+    0 16px 36px rgba(0, 0, 0, 0.55);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.book-word {
+  display: inline-block;
+  padding: 1px 6px;
+  margin: 1px 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  color: #1e1b18;
+  transition:
+    background-color 0.15s ease,
+    transform 0.1s ease;
+}
+
+.book-word:hover {
+  background: rgba(251, 191, 36, 0.35);
+}
+
+.book-word-selected {
+  background: #fde047;
+  border-bottom: 3px solid #ca8a04;
+  color: #78350f;
+  font-weight: 800;
+}
+
+.book-word.found-error {
+  background: #bbf7d0;
+  border-bottom: 3px solid #16a34a;
+  color: #14532d;
+  font-weight: 800;
+}
+
+.book-word.book-word-wrong {
+  background: #fecaca;
+  border-bottom: 3px solid #dc2626;
+  color: #7f1d1d;
+  font-weight: 800;
+}
+
+/* === MINIHRA 5: HRADNÍ VÁHA MOUDROSTI === */
+.r5-scale-wrapper {
+  width: 100%;
+  max-width: 860px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.scale-arena {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.scale-riddle-card {
+  background: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(251, 191, 36, 0.5);
+  border-radius: 18px;
+  padding: 10px 20px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+}
+
+.scale-riddle-text {
+  margin: 4px 0 0 0;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.modern-scale-svg {
+  width: 100%;
+  max-width: 470px;
+  height: auto;
+  max-height: 195px;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.5));
+}
+
+.scale-sacks-row {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.flour-sack-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(180deg, #fef3c7 0%, #f59e0b 100%);
+  color: #1e1b18;
+  border: 2px solid #78350f;
+  border-radius: 16px;
+  padding: 10px 20px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #78350f;
+  transition:
+    transform 0.15s ease,
+    filter 0.15s ease;
+}
+
+.flour-sack-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+}
+
+.flour-sack-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #78350f;
+}
+
+.scale-answer-panel {
+  background: rgba(15, 23, 42, 0.85);
+  border: 2px solid #34d399;
+  border-radius: 16px;
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.scale-answer-msg {
+  color: #ecfdf5;
+  font-weight: 700;
+  font-size: 0.98rem;
 }
