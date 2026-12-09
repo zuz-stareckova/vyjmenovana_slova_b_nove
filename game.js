@@ -1552,7 +1552,7 @@ function loadR5() {
                 <span class="sack-icon">⚖️</span>
                 <span class="sack-label">${o.text}</span>
               </button>
-            `
+            `,
               )
               .join("")}
           </div>
@@ -1593,4 +1593,12 @@ function checkFinalCode() {
     fb.innerHTML =
       "<span style='color:#f87171'>❌ Zámek cvakl, ale neotevřel se. Zkontroluj čísla v horním zápisníku!</span>";
   }
+}
+
+function goBackToHub(event) {
+  event.preventDefault();
+  const params = new URLSearchParams(window.location.search);
+  const isDemo = params.get("demo") === "1";
+  window.location.href = isDemo ? "index.html?demo=1" : "index.html";
+  return false;
 }

@@ -471,45 +471,145 @@ function initR2Chests() {
   ];
 
   const allWords = [
-    { text: "bývalý", target: "BYT", hint: "„bývalý“ souvisí se slovesem BÝT." },
+    {
+      text: "bývalý",
+      target: "BYT",
+      hint: "„bývalý“ souvisí se slovesem BÝT.",
+    },
     { text: "živobytí", target: "BYT", hint: "„živobytí“ je od slova BÝT." },
-    { text: "bydliště", target: "BYDLIT", hint: "„bydliště“ je místo, kde bydlíme." },
-    { text: "zabydlet se", target: "BYDLIT", hint: "„zabydlet se“ souvisí se slovem BYDLIT." },
-    { text: "obyvatelstvo", target: "OBYVATEL", hint: "„obyvatelstvo“ patří k OBYVATEL." },
-    { text: "neobyvatelný", target: "OBYVATEL", hint: "„neobyvatelný“ patří k OBYVATEL." },
+    {
+      text: "bydliště",
+      target: "BYDLIT",
+      hint: "„bydliště“ je místo, kde bydlíme.",
+    },
+    {
+      text: "zabydlet se",
+      target: "BYDLIT",
+      hint: "„zabydlet se“ souvisí se slovem BYDLIT.",
+    },
+    {
+      text: "obyvatelstvo",
+      target: "OBYVATEL",
+      hint: "„obyvatelstvo“ patří k OBYVATEL.",
+    },
+    {
+      text: "neobyvatelný",
+      target: "OBYVATEL",
+      hint: "„neobyvatelný“ patří k OBYVATEL.",
+    },
     { text: "bytový", target: "BYT_DUM", hint: "„bytový“ (dům) patří k BYT." },
-    { text: "podnájemní byt", target: "BYT_DUM", hint: "„podnájemní byt“ patří k BYT." },
+    {
+      text: "podnájemní byt",
+      target: "BYT_DUM",
+      hint: "„podnájemní byt“ patří k BYT.",
+    },
     { text: "nábytkář", target: "NABYTEK", hint: "„nábytkář“ vyrábí nábytek." },
-    { text: "nábytkový", target: "NABYTEK", hint: "„nábytkový“ patří k NÁBYTEK." },
+    {
+      text: "nábytkový",
+      target: "NABYTEK",
+      hint: "„nábytkový“ patří k NÁBYTEK.",
+    },
     { text: "dobytče", target: "DOBYTEK", hint: "„dobytče“ patří k DOBYTEK." },
-    { text: "dobytkářství", target: "DOBYTEK", hint: "„dobytkářství“ patří k DOBYTEK." },
-    { text: "obyčejný", target: "OBYCEJ", hint: "„obyčejný“ souvisí se slovem OBYČEJ." },
-    { text: "neobyčejně", target: "OBYCEJ", hint: "„neobyčejně“ patří k OBYČEJ." },
-    { text: "bystřina", target: "BYSTRY", hint: "„bystřina“ (rychlý potok) patří k BYSTRÝ." },
-    { text: "bystrozraký", target: "BYSTRY", hint: "„bystrozraký“ patří k BYSTRÝ." },
-    { text: "bylinkový", target: "BYLINA", hint: "„bylinkový“ (čaj) patří k BYLINA." },
-    { text: "býložravec", target: "BYLINA", hint: "„býložravec“ se živí bylinami." },
-    { text: "kobylka", target: "KOBYLA", hint: "„kobylka“ souvisí se slovem KOBYLA." },
+    {
+      text: "dobytkářství",
+      target: "DOBYTEK",
+      hint: "„dobytkářství“ patří k DOBYTEK.",
+    },
+    {
+      text: "obyčejný",
+      target: "OBYCEJ",
+      hint: "„obyčejný“ souvisí se slovem OBYČEJ.",
+    },
+    {
+      text: "neobyčejně",
+      target: "OBYCEJ",
+      hint: "„neobyčejně“ patří k OBYČEJ.",
+    },
+    {
+      text: "bystřina",
+      target: "BYSTRY",
+      hint: "„bystřina“ (rychlý potok) patří k BYSTRÝ.",
+    },
+    {
+      text: "bystrozraký",
+      target: "BYSTRY",
+      hint: "„bystrozraký“ patří k BYSTRÝ.",
+    },
+    {
+      text: "bylinkový",
+      target: "BYLINA",
+      hint: "„bylinkový“ (čaj) patří k BYLINA.",
+    },
+    {
+      text: "býložravec",
+      target: "BYLINA",
+      hint: "„býložravec“ se živí bylinami.",
+    },
+    {
+      text: "kobylka",
+      target: "KOBYLA",
+      hint: "„kobylka“ souvisí se slovem KOBYLA.",
+    },
     { text: "kobylí", target: "KOBYLA", hint: "„kobylí“ patří k KOBYLA." },
     { text: "býček", target: "BYK", hint: "„býček“ je malý BÝK." },
-    { text: "býkovec", target: "BYK", hint: "„býkovec“ souvisí se slovem BÝK." },
-    { text: "přibývat", target: "PRIBYTEK", hint: "„přibývat“ patří k PŘÍBYTEK." },
-    { text: "přebytek", target: "PRIBYTEK", hint: "„přebytek“ patří k PŘÍBYTEK." },
+    {
+      text: "býkovec",
+      target: "BYK",
+      hint: "„býkovec“ souvisí se slovem BÝK.",
+    },
+    {
+      text: "přibývat",
+      target: "PRIBYTEK",
+      hint: "„přibývat“ patří k PŘÍBYTEK.",
+    },
+    {
+      text: "přebytek",
+      target: "PRIBYTEK",
+      hint: "„přebytek“ patří k PŘÍBYTEK.",
+    },
   ];
 
   const traps = [
-    { text: "bít (bubnovat)", target: "TRAP", hint: "Chyták! Sloveso „bít“ má měkké I → patří do koše!" },
-    { text: "bidlo (pro slepice)", target: "TRAP", hint: "Chyták! Dřevěné „bidlo“ v kurníku má měkké I → do koše!" },
-    { text: "bílý (sníh)", target: "TRAP", hint: "Chyták! Barva „bílý“ má měkké Í → do koše!" },
-    { text: "bizon", target: "TRAP", hint: "Chyták! Zvíře „bizon“ je cizí slovo s měkkým I → do koše!" },
-    { text: "nabít (mobil)", target: "TRAP", hint: "Chyták! „nabít“ baterii má měkké Í → do koše!" },
-    { text: "bič", target: "TRAP", hint: "Chyták! „bič“ má měkké I → do koše!" },
-    { text: "bílkovina", target: "TRAP", hint: "Chyták! „bílkovina“ (od bílý) má měkké Í → do koše!" },
+    {
+      text: "bít (bubnovat)",
+      target: "TRAP",
+      hint: "Chyták! Sloveso „bít“ má měkké I → patří do koše!",
+    },
+    {
+      text: "bidlo (pro slepice)",
+      target: "TRAP",
+      hint: "Chyták! Dřevěné „bidlo“ v kurníku má měkké I → do koše!",
+    },
+    {
+      text: "bílý (sníh)",
+      target: "TRAP",
+      hint: "Chyták! Barva „bílý“ má měkké Í → do koše!",
+    },
+    {
+      text: "bizon",
+      target: "TRAP",
+      hint: "Chyták! Zvíře „bizon“ je cizí slovo s měkkým I → do koše!",
+    },
+    {
+      text: "nabít (mobil)",
+      target: "TRAP",
+      hint: "Chyták! „nabít“ baterii má měkké Í → do koše!",
+    },
+    {
+      text: "bič",
+      target: "TRAP",
+      hint: "Chyták! „bič“ má měkké I → do koše!",
+    },
+    {
+      text: "bílkovina",
+      target: "TRAP",
+      hint: "Chyták! „bílkovina“ (od bílý) má měkké Í → do koše!",
+    },
   ];
 
-  const chosenChests = chestPools[Math.floor(Math.random() * chestPools.length)].map(
-    (c) => ({ ...c, items: [] }),
-  );
+  const chosenChests = chestPools[
+    Math.floor(Math.random() * chestPools.length)
+  ].map((c) => ({ ...c, items: [] }));
   const chestIds = new Set(chosenChests.map((c) => c.id));
 
   const matchingWords = allWords
@@ -526,7 +626,8 @@ function initR2Chests() {
   let selectedWordIdx = null;
   let roundDone = false;
 
-  if (fb) fb.innerHTML = "Klikni na kartičku a pak na truhličku (nebo ji přetáhni)!";
+  if (fb)
+    fb.innerHTML = "Klikni na kartičku a pak na truhličku (nebo ji přetáhni)!";
 
   function handlePlace(wordIdx, targetId) {
     if (roundDone) return;
@@ -683,52 +784,124 @@ function initR2Chests() {
 /* ================= 3. HRADNÍ BLUDIŠTĚ (BANKA 16 VĚT) ================= */
 const r3Bank = [
   {
-    good: { label: "Naši bývalí sousedé se odstěhovali do nového bytu.", hint: "„bývalí“ (BÝT) i „bytu“ (BYT) mají tvrdé Y." },
-    bad: { label: "Naši bívalí sousedé se odstěhovali do nového bitu.", hint: "Chyba! Slova „bývalí“ a „bytu“ patří mezi vyjmenovaná slova po B." },
+    good: {
+      label: "Naši bývalí sousedé se odstěhovali do nového bytu.",
+      hint: "„bývalí“ (BÝT) i „bytu“ (BYT) mají tvrdé Y.",
+    },
+    bad: {
+      label: "Naši bívalí sousedé se odstěhovali do nového bitu.",
+      hint: "Chyba! Slova „bývalí“ a „bytu“ patří mezi vyjmenovaná slova po B.",
+    },
   },
   {
-    good: { label: "Na louce se páslo stádo strakatého dobytka.", hint: "„dobytka“ je vyjmenované slovo DOBYTEK → tvrdé Y." },
-    bad: { label: "Hospodář zahnal do chlívku zatoulané dobitče.", hint: "Chyba! „dobytče“ souvisí se slovem DOBYTEK, píšeme tvrdé Y." },
+    good: {
+      label: "Na louce se páslo stádo strakatého dobytka.",
+      hint: "„dobytka“ je vyjmenované slovo DOBYTEK → tvrdé Y.",
+    },
+    bad: {
+      label: "Hospodář zahnal do chlívku zatoulané dobitče.",
+      hint: "Chyba! „dobytče“ souvisí se slovem DOBYTEK, píšeme tvrdé Y.",
+    },
   },
   {
-    good: { label: "Dědeček vytesal pro slepice nové dřevěné bidlo.", hint: "Tyč pro drůbež „bidlo“ není vyjmenované slovo → měkké I." },
-    bad: { label: "Slepice v kurníku vyletěly na vysoké bydlo.", hint: "Chyba! Dřevěná tyč v kurníku se píše s měkkým I (bidlo)." },
+    good: {
+      label: "Dědeček vytesal pro slepice nové dřevěné bidlo.",
+      hint: "Tyč pro drůbež „bidlo“ není vyjmenované slovo → měkké I.",
+    },
+    bad: {
+      label: "Slepice v kurníku vyletěly na vysoké bydlo.",
+      hint: "Chyba! Dřevěná tyč v kurníku se píše s měkkým I (bidlo).",
+    },
   },
   {
-    good: { label: "Bystrá veverka bleskově vyšplhala až do koruny stromu.", hint: "„Bystrá“ je vyjmenované slovo BYSTRÝ → tvrdé Y." },
-    bad: { label: "Horská bistrá říčka se klikatila hlubokým údolím.", hint: "Chyba! Slovo „bystrá“ (od BYSTRÝ) se píše s tvrdým Y." },
+    good: {
+      label: "Bystrá veverka bleskově vyšplhala až do koruny stromu.",
+      hint: "„Bystrá“ je vyjmenované slovo BYSTRÝ → tvrdé Y.",
+    },
+    bad: {
+      label: "Horská bistrá říčka se klikatila hlubokým údolím.",
+      hint: "Chyba! Slovo „bystrá“ (od BYSTRÝ) se píše s tvrdým Y.",
+    },
   },
   {
-    good: { label: "Babička nasušila na zimu voňavé léčivé byliny.", hint: "„byliny“ je vyjmenované slovo BYLINA → tvrdé Y." },
-    bad: { label: "U starého plotu rostlo jen vysoké bílí a bodláčí.", hint: "Chyba! Plevel „býlí“ souvisí se slovem BYLINA a píše se s tvrdým Ý." },
+    good: {
+      label: "Babička nasušila na zimu voňavé léčivé byliny.",
+      hint: "„byliny“ je vyjmenované slovo BYLINA → tvrdé Y.",
+    },
+    bad: {
+      label: "U starého plotu rostlo jen vysoké bílí a bodláčí.",
+      hint: "Chyba! Plevel „býlí“ souvisí se slovem BYLINA a píše se s tvrdým Ý.",
+    },
   },
   {
-    good: { label: "Na zimní obloze se vznášely bílé sněhové vločky.", hint: "Barva „bílé“ není vyjmenované slovo → měkké Í." },
-    bad: { label: "Kolem hradu projel rytíř na ušlechtilém býlém koni.", hint: "Chyba! Barva „bílém“ se píše s měkkým Í." },
+    good: {
+      label: "Na zimní obloze se vznášely bílé sněhové vločky.",
+      hint: "Barva „bílé“ není vyjmenované slovo → měkké Í.",
+    },
+    bad: {
+      label: "Kolem hradu projel rytíř na ušlechtilém býlém koni.",
+      hint: "Chyba! Barva „bílém“ se píše s měkkým Í.",
+    },
   },
   {
-    good: { label: "Truhlář vyrobil do zámeckého sálu dubový nábytek.", hint: "„nábytek“ je vyjmenované slovo NÁBYTEK → tvrdé Y." },
-    bad: { label: "Před odjezdem si nezapomeň nabýt mobilní telefon.", hint: "Chyba! Doplnit energii („nabít“) se píše s měkkým Í." },
+    good: {
+      label: "Truhlář vyrobil do zámeckého sálu dubový nábytek.",
+      hint: "„nábytek“ je vyjmenované slovo NÁBYTEK → tvrdé Y.",
+    },
+    bad: {
+      label: "Před odjezdem si nezapomeň nabýt mobilní telefon.",
+      hint: "Chyba! Doplnit energii („nabít“) se píše s měkkým Í.",
+    },
   },
   {
-    good: { label: "Na zelené louce cvrlikala malá luční kobylka.", hint: "„kobylka“ je vyjmenované slovo KOBYLA → tvrdé Y." },
-    bad: { label: "U cesty stál kamenný kobilí pomník z dávných dob.", hint: "Chyba! „kobylí“ je od vyjmenovaného slova KOBYLA → tvrdé Y." },
+    good: {
+      label: "Na zelené louce cvrlikala malá luční kobylka.",
+      hint: "„kobylka“ je vyjmenované slovo KOBYLA → tvrdé Y.",
+    },
+    bad: {
+      label: "U cesty stál kamenný kobilí pomník z dávných dob.",
+      hint: "Chyba! „kobylí“ je od vyjmenovaného slova KOBYLA → tvrdé Y.",
+    },
   },
   {
-    good: { label: "Obyvatelé hradu dodržovali staré podzimní obyčeje.", hint: "„Obyvatelé“ i „obyčeje“ jsou vyjmenovaná slova → tvrdé Y." },
-    bad: { label: "Zámecký pán dokázal dobít nedobytnou pevnost.", hint: "Chyba! Získat hrad („dobýt“, od BÝT) se píše s tvrdým Ý." },
+    good: {
+      label: "Obyvatelé hradu dodržovali staré podzimní obyčeje.",
+      hint: "„Obyvatelé“ i „obyčeje“ jsou vyjmenovaná slova → tvrdé Y.",
+    },
+    bad: {
+      label: "Zámecký pán dokázal dobít nedobytnou pevnost.",
+      hint: "Chyba! Získat hrad („dobýt“, od BÝT) se píše s tvrdým Ý.",
+    },
   },
   {
-    good: { label: "V zoologické zahradě jsme pozorovali mohutného bizona.", hint: "„bizona“ je cizí slovo s měkkým I." },
-    bad: { label: "Kočí práskl koženým byčem a koně se rozjeli.", hint: "Chyba! Slovo „bičem“ se píše s měkkým I." },
+    good: {
+      label: "V zoologické zahradě jsme pozorovali mohutného bizona.",
+      hint: "„bizona“ je cizí slovo s měkkým I.",
+    },
+    bad: {
+      label: "Kočí práskl koženým byčem a koně se rozjeli.",
+      hint: "Chyba! Slovo „bičem“ se píše s měkkým I.",
+    },
   },
   {
-    good: { label: "Na pastvině se klidně pásl silný hnědý býk.", hint: "„býk“ je vyjmenované slovo po B → tvrdé Ý." },
-    bad: { label: "V ohradě hlasitě zabučel mladý bíček.", hint: "Chyba! „býček“ je od slova BÝK → tvrdé Ý." },
+    good: {
+      label: "Na pastvině se klidně pásl silný hnědý býk.",
+      hint: "„býk“ je vyjmenované slovo po B → tvrdé Ý.",
+    },
+    bad: {
+      label: "V ohradě hlasitě zabučel mladý bíček.",
+      hint: "Chyba! „býček“ je od slova BÝK → tvrdé Ý.",
+    },
   },
   {
-    good: { label: "Vlaštovky si pod střechou postavily nový příbytek.", hint: "„příbytek“ je vyjmenované slovo po B → tvrdé Y." },
-    bad: { label: "Veverka si v dutině stromu vystlala teplý příbitek.", hint: "Chyba! „příbytek“ má tvrdé Y." },
+    good: {
+      label: "Vlaštovky si pod střechou postavily nový příbytek.",
+      hint: "„příbytek“ je vyjmenované slovo po B → tvrdé Y.",
+    },
+    bad: {
+      label: "Veverka si v dutině stromu vystlala teplý příbitek.",
+      hint: "Chyba! „příbytek“ má tvrdé Y.",
+    },
   },
 ];
 
@@ -1185,81 +1358,188 @@ const r5Bank = [
   {
     question: "Jak se říká rychlému horskému potoku nebo prudké říčce?",
     options: [
-      { text: "bystřina", ok: true, explain: "„bystřina“ souvisí s vyjmenovaným slovem BYSTRÝ → tvrdé Y." },
-      { text: "bistřina", ok: false, hint: "Slovo „bystřina“ je příbuzné ke slovu BYSTRÝ → tvrdé Y." },
-      { text: "bílina", ok: false, hint: "„bílina“ není název prudkého potoka." },
+      {
+        text: "bystřina",
+        ok: true,
+        explain: "„bystřina“ souvisí s vyjmenovaným slovem BYSTRÝ → tvrdé Y.",
+      },
+      {
+        text: "bistřina",
+        ok: false,
+        hint: "Slovo „bystřina“ je příbuzné ke slovu BYSTRÝ → tvrdé Y.",
+      },
+      {
+        text: "bílina",
+        ok: false,
+        hint: "„bílina“ není název prudkého potoka.",
+      },
     ],
   },
   {
     question: "Jak se nazývá starý lidový zvyk nebo tradice?",
     options: [
-      { text: "obyčej", ok: true, explain: "„obyčej“ je vyjmenované slovo po B → tvrdé Y." },
-      { text: "običej", ok: false, hint: "„obyčej“ patří mezi vyjmenovaná slova po B → tvrdé Y." },
-      { text: "bizon", ok: false, hint: "„bizon“ je velké zvíře, ne lidový zvyk." },
+      {
+        text: "obyčej",
+        ok: true,
+        explain: "„obyčej“ je vyjmenované slovo po B → tvrdé Y.",
+      },
+      {
+        text: "običej",
+        ok: false,
+        hint: "„obyčej“ patří mezi vyjmenovaná slova po B → tvrdé Y.",
+      },
+      {
+        text: "bizon",
+        ok: false,
+        hint: "„bizon“ je velké zvíře, ne lidový zvyk.",
+      },
     ],
   },
   {
-    question: "Jak říkáme dřevěné tyči v kurníku, na které v noci sedávají slepice?",
+    question:
+      "Jak říkáme dřevěné tyči v kurníku, na které v noci sedávají slepice?",
     options: [
-      { text: "bidlo", ok: true, explain: "Tyč pro slepice „bidlo“ není vyjmenované slovo → měkké I." },
-      { text: "bydlo", ok: false, hint: "Chyták! Dřevěná tyč v kurníku se píše s měkkým I (bidlo)." },
-      { text: "nábytek", ok: false, hint: "„nábytek“ máme v pokoji, ne v kurníku." },
+      {
+        text: "bidlo",
+        ok: true,
+        explain: "Tyč pro slepice „bidlo“ není vyjmenované slovo → měkké I.",
+      },
+      {
+        text: "bydlo",
+        ok: false,
+        hint: "Chyták! Dřevěná tyč v kurníku se píše s měkkým I (bidlo).",
+      },
+      {
+        text: "nábytek",
+        ok: false,
+        hint: "„nábytek“ máme v pokoji, ne v kurníku.",
+      },
     ],
   },
   {
-    question: "Jak se jmenuje rostlina s léčivými účinky, ze které se suší čaj?",
+    question:
+      "Jak se jmenuje rostlina s léčivými účinky, ze které se suší čaj?",
     options: [
-      { text: "bylina", ok: true, explain: "„bylina“ je vyjmenované slovo po B → tvrdé Y." },
-      { text: "bilina", ok: false, hint: "Slovo „bylina“ je vyjmenované slovo po B → tvrdé Y." },
-      { text: "bílý květ", ok: false, hint: "Hledáme jednoslovný název léčivé rostliny." },
+      {
+        text: "bylina",
+        ok: true,
+        explain: "„bylina“ je vyjmenované slovo po B → tvrdé Y.",
+      },
+      {
+        text: "bilina",
+        ok: false,
+        hint: "Slovo „bylina“ je vyjmenované slovo po B → tvrdé Y.",
+      },
+      {
+        text: "bílý květ",
+        ok: false,
+        hint: "Hledáme jednoslovný název léčivé rostliny.",
+      },
     ],
   },
   {
-    question: "Jak jedním slovem nazveme hospodářská zvířata na statku (krávy, ovce, kozy)?",
+    question:
+      "Jak jedním slovem nazveme hospodářská zvířata na statku (krávy, ovce, kozy)?",
     options: [
-      { text: "dobytek", ok: true, explain: "„dobytek“ je vyjmenované slovo po B → tvrdé Y." },
-      { text: "dobitek", ok: false, hint: "Slovo „dobytek“ patří mezi vyjmenovaná slova po B → tvrdé Y." },
+      {
+        text: "dobytek",
+        ok: true,
+        explain: "„dobytek“ je vyjmenované slovo po B → tvrdé Y.",
+      },
+      {
+        text: "dobitek",
+        ok: false,
+        hint: "Slovo „dobytek“ patří mezi vyjmenovaná slova po B → tvrdé Y.",
+      },
       { text: "kobyla", ok: false, hint: "„kobyla“ je jen samice koně." },
     ],
   },
   {
     question: "Jak se nazývá zvíře, které se živí pouze rostlinami?",
     options: [
-      { text: "býložravec", ok: true, explain: "Žere býlí a byliny → tvrdé Y (býložravec)." },
-      { text: "bíložravec", ok: false, hint: "Souvisí se slovem BYLINA / BÝLÍ → tvrdé Y." },
-      { text: "bizon", ok: false, hint: "Hledáme obecné pojmenování pro všechny rostlinnožravce." },
+      {
+        text: "býložravec",
+        ok: true,
+        explain: "Žere býlí a byliny → tvrdé Y (býložravec).",
+      },
+      {
+        text: "bíložravec",
+        ok: false,
+        hint: "Souvisí se slovem BYLINA / BÝLÍ → tvrdé Y.",
+      },
+      {
+        text: "bizon",
+        ok: false,
+        hint: "Hledáme obecné pojmenování pro všechny rostlinnožravce.",
+      },
     ],
   },
   {
     question: "Jak říkáme obci a ulici, kde člověk trvale žije?",
     options: [
-      { text: "bydliště", ok: true, explain: "Souvisí se slovem BYDLIT → tvrdé Y (bydliště)." },
-      { text: "bidliště", ok: false, hint: "Od slova BYDLIT píšeme tvrdé Y (bydliště)." },
+      {
+        text: "bydliště",
+        ok: true,
+        explain: "Souvisí se slovem BYDLIT → tvrdé Y (bydliště).",
+      },
+      {
+        text: "bidliště",
+        ok: false,
+        hint: "Od slova BYDLIT píšeme tvrdé Y (bydliště).",
+      },
       { text: "bidlo", ok: false, hint: "„bidlo“ je tyč pro drůbež." },
     ],
   },
   {
     question: "Jak jedním slovem nazveme nepotřebný plevel na zahradě?",
     options: [
-      { text: "býlí", ok: true, explain: "Souvisí se slovem BYLINA → tvrdé Ý (býlí)." },
-      { text: "bílí", ok: false, hint: "Plevel „býlí“ je od slova BYLINA → tvrdé Ý." },
+      {
+        text: "býlí",
+        ok: true,
+        explain: "Souvisí se slovem BYLINA → tvrdé Ý (býlí).",
+      },
+      {
+        text: "bílí",
+        ok: false,
+        hint: "Plevel „býlí“ je od slova BYLINA → tvrdé Ý.",
+      },
       { text: "bílý", ok: false, hint: "„bílý“ je barva." },
     ],
   },
   {
     question: "Jak říkáme samici koně?",
     options: [
-      { text: "kobyla", ok: true, explain: "„kobyla“ je vyjmenované slovo po B → tvrdé Y." },
-      { text: "kobila", ok: false, hint: "„kobyla“ patří mezi vyjmenovaná slova po B → tvrdé Y." },
+      {
+        text: "kobyla",
+        ok: true,
+        explain: "„kobyla“ je vyjmenované slovo po B → tvrdé Y.",
+      },
+      {
+        text: "kobila",
+        ok: false,
+        hint: "„kobyla“ patří mezi vyjmenovaná slova po B → tvrdé Y.",
+      },
       { text: "býk", ok: false, hint: "„býk“ je samec tura." },
     ],
   },
   {
     question: "Jak nazýváme stůl, židle, skříně a postel v bytě dohromady?",
     options: [
-      { text: "nábytek", ok: true, explain: "„nábytek“ je vyjmenované slovo po B → tvrdé Y." },
-      { text: "nábitek", ok: false, hint: "„nábytek“ je vyjmenované slovo po B → tvrdé Y." },
-      { text: "příbytek", ok: false, hint: "„příbytek“ je celý byt nebo obydlí, ne jen skříně a stůl." },
+      {
+        text: "nábytek",
+        ok: true,
+        explain: "„nábytek“ je vyjmenované slovo po B → tvrdé Y.",
+      },
+      {
+        text: "nábitek",
+        ok: false,
+        hint: "„nábytek“ je vyjmenované slovo po B → tvrdé Y.",
+      },
+      {
+        text: "příbytek",
+        ok: false,
+        hint: "„příbytek“ je celý byt nebo obydlí, ne jen skříně a stůl.",
+      },
     ],
   },
 ];
@@ -1456,4 +1736,12 @@ function loadR5() {
   window._scalePick = pickSack;
   window._scaleNext = nextRiddle;
   draw();
+}
+
+function goBackToHub(event) {
+  event.preventDefault();
+  const params = new URLSearchParams(window.location.search);
+  const isDemo = params.get("demo") === "1";
+  window.location.href = isDemo ? "index.html?demo=1" : "index.html";
+  return false;
 }

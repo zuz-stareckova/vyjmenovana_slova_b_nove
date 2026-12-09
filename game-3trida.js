@@ -239,7 +239,7 @@ function launchConfetti() {
 /* ================= 1. KOMNATA ZRCADEL (6 ZÁKLADNÍCH VĚT) ================= */
 const r1Data = [
   {
-    s: "V neděli chceme zůstat _______ doma a hrát hry.",
+    s: "V neděli chceme _______ doma a hrát hry.",
     l: ["BÝT", "(existovat)"],
     r: ["BÍT", "(tlouct)"],
     c: "left",
@@ -554,8 +554,8 @@ function renderR3() {
         hint: "„bývalí“ (BÝT) i „byt“ (BYT) jsou vyjmenovaná slova → tvrdé Y.",
       },
       bad: {
-        label: "Naši bívalí sousedé mají nový bit.",
-        hint: "Chyba! Slova „bývalí“ a „byt“ patří mezi vyjmenovaná slova po B (tvrdé Y).",
+        label: "To je můj bívalý kamarád.",
+        hint: "Chyba! Slovo „bývalý“ a patří mezi vyjmenovaná slova po B (tvrdé Y).",
       },
     },
     {
@@ -565,7 +565,7 @@ function renderR3() {
         hint: "„dobytka“ je vyjmenované slovo DOBYTEK → tvrdé Y.",
       },
       bad: {
-        label: "Na louce se páslo stádo dobitka.",
+        label: "Na farmář má hodně dobitku.",
         hint: "Chyba! „dobytka“ je od slova DOBYTEK, píšeme tvrdé Y.",
       },
     },
@@ -576,8 +576,8 @@ function renderR3() {
         hint: "Tyč pro drůbež „bidlo“ není vyjmenované slovo → měkké I.",
       },
       bad: {
-        label: "Slepice v kurníku seděly na bydle.",
-        hint: "Chyba! Dřevěná tyč v kurníku se píše s měkkým I (bidlo).",
+        label: "Pálí ho dobré bidlo.",
+        hint: "Chyba! Bydlo je příbuzné vyjmenovaným slovům. Musí být Y.",
       },
     },
     {
@@ -587,7 +587,7 @@ function renderR3() {
         hint: "„Bystrá“ je vyjmenované slovo BYSTRÝ → tvrdé Y.",
       },
       bad: {
-        label: "Bistrá veverka vyšplhala vysoko na strom.",
+        label: "Bistrá dívka se celou hodinu hlásila.",
         hint: "Chyba! Slovo „bystrá“ (od BYSTRÝ) se píše s tvrdým Y.",
       },
     },
@@ -598,7 +598,7 @@ function renderR3() {
         hint: "„byliny“ je vyjmenované slovo BYLINA → tvrdé Y.",
       },
       bad: {
-        label: "Babička nasušila voňavé léčivé biliny.",
+        label: "Na louce rostou léčivé biliny.",
         hint: "Chyba! Slovo „byliny“ je vyjmenované slovo po B → tvrdé Y.",
       },
     },
@@ -609,7 +609,7 @@ function renderR3() {
         hint: "Barva „bílé“ není vyjmenované slovo → měkké Í.",
       },
       bad: {
-        label: "Z nebe padaly býlé sněhové vločky.",
+        label: "Mám ráda krásný býlý sníh.",
         hint: "Chyba! Barva „bílé“ se píše s měkkým Í.",
       },
     },
@@ -1272,4 +1272,12 @@ function checkFinalCode() {
     fb.innerHTML =
       "<span style='color:#f87171'>❌ Zámek cvakl, ale neotevřel se. Zkontroluj čísla v horním zápisníku!</span>";
   }
+}
+
+function goBackToHub(event) {
+  event.preventDefault();
+  const params = new URLSearchParams(window.location.search);
+  const isDemo = params.get("demo") === "1";
+  window.location.href = isDemo ? "index.html?demo=1" : "index.html";
+  return false;
 }

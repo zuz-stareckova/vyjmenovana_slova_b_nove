@@ -2,8 +2,16 @@
 <html lang="cs">
   <head>
     <meta charset="UTF-8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Rubik:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Domácí trenažér: Vyjmenovaná slova po B | Nekonečné procvičování</title>
+    <title>
+      Domácí trenažér: Vyjmenovaná slova po B | Nekonečné procvičování
+    </title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -13,6 +21,13 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
+    <a
+      href="index.html"
+      class="back-to-hub"
+      onclick="return goBackToHub(event);"
+    >
+      ⬅ Rozcestník B
+    </a>
     <!-- HORNÍ LIŠTA -->
     <div class="top-bar hidden" id="top-bar">
       <div class="nav-group">
@@ -41,11 +56,17 @@
         <span class="player-tag" id="player-badge">Detektiv</span>
         <div class="notebook">
           <span>⭐ Hvězdičky:</span>
-          <div class="code-slot unlocked" id="star-counter" style="width: auto; padding: 0 12px;">0</div>
+          <div
+            class="code-slot unlocked"
+            id="star-counter"
+            style="width: auto; padding: 0 12px"
+          >
+            0
+          </div>
         </div>
         <button
           class="nav-btn"
-          style="background: rgba(16, 185, 129, 0.25); border-color: #10b981;"
+          style="background: rgba(16, 185, 129, 0.25); border-color: #10b981"
           onclick="finishSession()"
           title="Uložit výsledky a zobrazit přehled"
         >
@@ -73,7 +94,9 @@
         </div>
 
         <div class="story-pill">
-          <div class="intro-badge">🏡 Domácí trenažér • Nekonečná zásoba vět</div>
+          <div class="intro-badge">
+            🏡 Domácí trenažér • Nekonečná zásoba vět
+          </div>
           <h1>🎯 Procvičování vyjmenovaných slov po B</h1>
           <p>
             Trénuj bez časového stresu přesně to, co tě zrovna baví! Čeká na
@@ -203,7 +226,7 @@
         <span id="r1-feedback" style="font-weight: 700; font-size: 1.05rem"
           >Vyber správné zrcadlo!</span
         >
-        <div style="display: flex; gap: 10px;">
+        <div style="display: flex; gap: 10px">
           <button
             class="btn"
             id="btn-next-r1"
@@ -214,7 +237,13 @@
           </button>
           <button
             class="btn"
-            style="padding: 8px 18px; font-size: 0.95rem; background: #475569; color: #fff; box-shadow: none;"
+            style="
+              padding: 8px 18px;
+              font-size: 0.95rem;
+              background: #475569;
+              color: #fff;
+              box-shadow: none;
+            "
             onclick="showScreen('screen-map')"
           >
             Výběr miniher ➔
@@ -239,7 +268,7 @@
         <span id="r2-feedback" style="font-weight: 700; font-size: 1.05rem"
           >Klikni na kartičku a pak na truhličku (nebo ji přetáhni)!</span
         >
-        <div style="display: flex; gap: 10px;">
+        <div style="display: flex; gap: 10px">
           <button
             class="btn"
             id="btn-next-r2"
@@ -250,7 +279,13 @@
           </button>
           <button
             class="btn"
-            style="padding: 8px 18px; font-size: 0.95rem; background: #475569; color: #fff; box-shadow: none;"
+            style="
+              padding: 8px 18px;
+              font-size: 0.95rem;
+              background: #475569;
+              color: #fff;
+              box-shadow: none;
+            "
             onclick="showScreen('screen-map')"
           >
             Výběr miniher ➔
@@ -275,7 +310,7 @@
         <span id="r3-feedback" style="font-weight: 700; font-size: 1.05rem"
           >Pozor – chybný krok tě vrátí o jedno políčko zpět!</span
         >
-        <div style="display: flex; gap: 10px;">
+        <div style="display: flex; gap: 10px">
           <button
             class="btn"
             id="btn-next-r3"
@@ -286,7 +321,13 @@
           </button>
           <button
             class="btn"
-            style="padding: 8px 18px; font-size: 0.95rem; background: #475569; color: #fff; box-shadow: none;"
+            style="
+              padding: 8px 18px;
+              font-size: 0.95rem;
+              background: #475569;
+              color: #fff;
+              box-shadow: none;
+            "
             onclick="showScreen('screen-map')"
           >
             Výběr miniher ➔
@@ -311,7 +352,7 @@
         <span id="r4-feedback" style="font-weight: 700; font-size: 1.05rem"
           >Pozor na chytáky jako bílý, bidlo nebo nabít!</span
         >
-        <div style="display: flex; gap: 10px;">
+        <div style="display: flex; gap: 10px">
           <button
             class="btn"
             id="btn-next-r4"
@@ -322,7 +363,13 @@
           </button>
           <button
             class="btn"
-            style="padding: 8px 18px; font-size: 0.95rem; background: #475569; color: #fff; box-shadow: none;"
+            style="
+              padding: 8px 18px;
+              font-size: 0.95rem;
+              background: #475569;
+              color: #fff;
+              box-shadow: none;
+            "
             onclick="showScreen('screen-map')"
           >
             Výběr miniher ➔
@@ -347,7 +394,7 @@
         <span id="r5-feedback" style="font-weight: 700; font-size: 1.05rem"
           >Vyber správnou odpověď a vyvaž misky vah!</span
         >
-        <div style="display: flex; gap: 10px;">
+        <div style="display: flex; gap: 10px">
           <button
             class="btn"
             id="btn-next-r5"
@@ -358,7 +405,13 @@
           </button>
           <button
             class="btn"
-            style="padding: 8px 18px; font-size: 0.95rem; background: #475569; color: #fff; box-shadow: none;"
+            style="
+              padding: 8px 18px;
+              font-size: 0.95rem;
+              background: #475569;
+              color: #fff;
+              box-shadow: none;
+            "
             onclick="showScreen('screen-map')"
           >
             Výběr miniher ➔
@@ -369,7 +422,7 @@
 
     <!-- FINÁLNÍ OBRAZOVKA: DIPLOM A PŘEHLED TRÉNINKU -->
     <div class="screen" id="screen-chest">
-      <div class="diploma-box" id="diploma-box" style="display: block;">
+      <div class="diploma-box" id="diploma-box" style="display: block">
         <div style="font-size: 3.5rem">🏆⭐🦉</div>
         <h1>DIPLOM PILNÉHO TRENÉRA</h1>
         <p style="color: #334155; font-size: 1.15rem">
@@ -378,22 +431,44 @@
         <div class="diploma-player" id="diploma-player-name">Detektiv</div>
         <p
           id="diploma-stats"
-          style="color: #059669; font-weight: 800; margin: 10px 0; font-size: 1.1rem;"
+          style="
+            color: #059669;
+            font-weight: 800;
+            margin: 10px 0;
+            font-size: 1.1rem;
+          "
         ></p>
         <div
           id="diploma-breakdown"
-          style="color: #334155; font-size: 0.98rem; margin: 10px auto; max-width: 520px; background: #fef3c7; padding: 12px 16px; border-radius: 14px;"
+          style="
+            color: #334155;
+            font-size: 0.98rem;
+            margin: 10px auto;
+            max-width: 520px;
+            background: #fef3c7;
+            padding: 12px 16px;
+            border-radius: 14px;
+          "
         ></div>
-        <p style="color: #b45309; font-weight: 800; margin-top: 12px;">
+        <p style="color: #b45309; font-weight: 800; margin-top: 12px">
           Moudrá sova Běla & Království Češtiny
         </p>
-        <div class="no-print" style="margin-top: 16px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+        <div
+          class="no-print"
+          style="
+            margin-top: 16px;
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+          "
+        >
           <button class="btn" onclick="window.print()">
             🖨️ Vytisknout diplom
           </button>
           <button
             class="btn"
-            style="background: #334155; color: #fff; box-shadow: none;"
+            style="background: #334155; color: #fff; box-shadow: none"
             onclick="showScreen('screen-map')"
           >
             Pokračovat v tréninku ➔
