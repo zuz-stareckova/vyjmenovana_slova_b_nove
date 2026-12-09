@@ -20,7 +20,11 @@
         justify-content: center;
         padding: 32px 20px;
         background:
-          radial-gradient(circle at top, rgba(30, 41, 59, 0.72), rgba(15, 23, 42, 0.92)),
+          radial-gradient(
+            circle at top,
+            rgba(30, 41, 59, 0.72),
+            rgba(15, 23, 42, 0.92)
+          ),
           url("hrad.jpg") center/cover no-repeat fixed;
       }
 
@@ -77,7 +81,9 @@
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
       }
 
       .hub-card:hover {
@@ -170,7 +176,9 @@
         color: #1e1b18;
         background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
         box-shadow: 0 5px 0 #b45309;
-        transition: filter 0.15s ease, transform 0.15s ease;
+        transition:
+          filter 0.15s ease,
+          transform 0.15s ease;
       }
 
       .hub-btn:hover {
@@ -223,7 +231,9 @@
   <body>
     <div class="hub-wrapper">
       <header class="hub-header">
-        <div class="hub-badge">💎 Vyjmenovaná slova po B • Království Češtiny</div>
+        <div class="hub-badge">
+          💎 Vyjmenovaná slova po B • Království Češtiny
+        </div>
         <h1>Vyber si svou výpravu za B-krystalem</h1>
         <p>
           Jeden přístupový kód odemyká všechny tři verze. Zvol úroveň nebo
@@ -235,7 +245,9 @@
         <!-- 1. KARTA: 3. TŘÍDA -->
         <article class="hub-card">
           <div>
-            <span class="hub-card-level lvl-3">🟢 3. třída ZŠ • Základní výprava</span>
+            <span class="hub-card-level lvl-3"
+              >🟢 3. třída ZŠ • Základní výprava</span
+            >
             <div class="hub-icon">🏰</div>
             <h2>Únikovka: 3. třída</h2>
             <p>
@@ -254,7 +266,9 @@
         <!-- 2. KARTA: 4. TŘÍDA -->
         <article class="hub-card">
           <div>
-            <span class="hub-card-level lvl-4">🔵 4. třída ZŠ • Rozšířená výprava</span>
+            <span class="hub-card-level lvl-4"
+              >🔵 4. třída ZŠ • Rozšířená výprava</span
+            >
             <div class="hub-icon">⚔️</div>
             <h2>Únikovka: 4. třída</h2>
             <p>
@@ -267,13 +281,15 @@
               <li>✓ Okamžité vysvětlení každé chyby</li>
             </ul>
           </div>
-          <a href="index.html" class="hub-btn">Spustit 4. třídu ➔</a>
+          <a href="4trida.html" class="hub-btn">Spustit 4. třídu ➔</a>
         </article>
 
         <!-- 3. KARTA: DOMÁCÍ TRENAŽÉR -->
         <article class="hub-card trainer-card">
           <div>
-            <span class="hub-card-level lvl-home">🏡 Domácí trenažér • Bez času</span>
+            <span class="hub-card-level lvl-home"
+              >🏡 Domácí trenažér • Bez času</span
+            >
             <div class="hub-icon">🎯</div>
             <h2>Volné minihry</h2>
             <p>
@@ -286,7 +302,9 @@
               <li>✓ Sbírání hvězdiček + tlačítko „Další sada“</li>
             </ul>
           </div>
-          <a href="trenazer.html" class="hub-btn btn-emerald">Spustit trenažér ➔</a>
+          <a href="trenazer.html" class="hub-btn btn-emerald"
+            >Spustit trenažér ➔</a
+          >
         </article>
       </main>
 
@@ -294,13 +312,13 @@
         <img
           src="sova.jpg"
           alt="Moudrá sova Běla"
-          onerror="this.style.display='none'"
+          onerror="this.style.display = 'none'"
         />
         <div class="hub-guide-text">
-          <strong style="color: #fde047;">🦉 Moudrá sova Běla radí:</strong>
-          Hraješ poprvé nebo ve škole? Vyber si <strong>Únikovku pro 3. nebo 4. třídu</strong>.
-          Chceš si jen v klidu procvičovat před písemkou? Klikni na
-          <strong>Domácí trenažér</strong>!
+          <strong style="color: #fde047">🦉 Moudrá sova Běla radí:</strong>
+          Hraješ poprvé nebo ve škole? Vyber si
+          <strong>Únikovku pro 3. nebo 4. třídu</strong>. Chceš si jen v klidu
+          procvičovat před písemkou? Klikni na <strong>Domácí trenažér</strong>!
         </div>
       </aside>
     </div>
