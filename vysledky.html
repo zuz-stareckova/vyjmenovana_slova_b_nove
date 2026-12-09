@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Výsledky třídy – Úniková hra (Vyjmenovaná slova po B)</title>
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f4f6f9;
+        color: #2c3e50;
+        margin: 0;
+        padding: 20px;
+      }
+      .container {
+        max-width: 1050px;
+        margin: 0 auto;
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+      }
+      h1 {
+        margin-top: 0;
+        color: #1a252f;
+        font-size: 24px;
+      }
+      .search-box {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 25px;
+        flex-wrap: wrap;
+      }
+      input[type="text"] {
+        padding: 12px 16px;
+        font-size: 16px;
+        border: 2px solid #dce1e7;
+        border-radius: 8px;
+        text-transform: uppercase;
+        width: 240px;
+      }
+      button {
+        padding: 12px 22px;
+        font-size: 16px;
+        background-color: #2980b9;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+      }
+      button:hover {
+        background-color: #1f6391;
+      }
+      button.detail-btn {
+        padding: 6px 12px;
+        font-size: 13px;
+        background-color: #eef2f7;
+        color: #2980b9;
+        border: 1px solid #cbd5e1;
+      }
+      button.detail-btn:hover {
+        background-color: #dce6f2;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+      }
+      th,
+      td {
+        padding: 12px 10px;
+        text-align: left;
+        border-bottom: 1px solid #e2e8f0;
+      }
+      th {
+        background-color: #f8fafc;
+        font-weight: 600;
+        color: #475569;
+      }
+      .badge-ok {
+        color: #16a34a;
+        font-weight: bold;
+      }
+      .badge-warn {
+        color: #d97706;
+        font-weight: bold;
+      }
+      .badge-err {
+        color: #dc2626;
+        font-weight: bold;
+      }
+      .details-row {
+        display: none;
+        background-color: #f8fafc;
+      }
+      .details-box {
+        padding: 15px;
+        border-left: 4px solid #2980b9;
+        margin: 5px 0;
+      }
+      .room-group {
+        margin-bottom: 10px;
+      }
+      .room-title {
+        font-weight: bold;
+        color: #1e3a8a;
+        margin-bottom: 4px;
+      }
+      .mistake-list {
+        margin: 0;
+        padding-left: 20px;
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      #status {
+        margin-bottom: 15px;
+        font-weight: 500;
+        color: #64748b;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Přehled výsledků třídy – Vyjmenovaná slova po B</h1>
+      <p>
+        Zadejte přístupový kód své třídy pro zobrazení výsledků žáků a rozpisu
+        chyb podle komnat.
+      </p>
+
+      <div class="search-box">
+        <input
+          type="text"
+          id="classCode"
+          placeholder="Např. TEST nebo TRIDA3A"
+        />
+        <button onclick="loadResults()">Zobrazit výsledky</button>
+      </div>
+
+      <div id="status"></div>
+
+      <table id="resultsTable" style="display: none">
+        <thead>
+          <tr>
+            <th>Datum</th>
+            <th>Žák</th>
+            <th>Čas</th>
+            <th>Celkem chyb</th>
+            <th>K1</th>
+            <th>K2</th>
+            <th>K3</th>
+            <th>K4</th>
+            <th>K5</th>
+            <th>Rozbor</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+
+    <script>
+      const API_URL =
+        "https://script.google.com/macros/s/AKfycbwrzH8HhdeTtNlWxYnG4SlunbOXVE0tK2jIbLyiNk7Oc162-MSdju8kFh81Bb7hzPnPnw/exec";
+
+      async function loadResults() {
+        const code = document
+          .getElementById("classCode")
+          .value.trim()
+          .toUpperCase();
+        const status = document.getElementById("status");
+        const table = document.getElementById("resultsTable");
+        const tbody = document.getElementById("tableBody");
+
+        if (!code) {
+          status.textContent = "Zadejte prosím kód třídy.";
+          return;
+        }
+
+        status.textContent = "Načítám výsledky...";
+        table.style.display = "none";
+        tbody.innerHTML = "";
+
+        try {
+          const response = await fetch(
+            `${API_URL}?code=${encodeURIComponent(code)}`,
+          );
+          const data = await response.json();
+
+          if (!data.results || data.results.length === 0) {
+            status.textContent = `Pro kód „${code}“ zatím nebyly nalezeny žádné záznamy.`;
+            return;
+          }
+
+          status.textContent = `Nalezeno záznamů: ${data.results.length}`;
+          table.style.display = "table";
+
+          // Nejnovější výsledky nahoře
+          data.results.reverse().forEach((row, index) => {
+            const formattedDate = formatDate(row.date);
+            const errClass =
+              row.totalErrors === 0
+                ? "badge-ok"
+                : row.totalErrors <= 10
+                  ? "badge-warn"
+                  : "badge-err";
+
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+          <td>${formattedDate}</td>
+          <td><strong>${escapeHtml(row.name)}</strong></td>
+          <td>${escapeHtml(row.time)}</td>
+          <td class="${errClass}">${row.totalErrors}</td>
+          <td>${row.k1}</td>
+          <td>${row.k2}</td>
+          <td>${row.k3}</td>
+          <td>${row.k4}</td>
+          <td>${row.k5}</td>
+          <td><button class="detail-btn" onclick="toggleDetail(${index})">Detail chyb</button></td>
+        `;
+            tbody.appendChild(tr);
+
+            const detailTr = document.createElement("tr");
+            detailTr.id = `detail-${index}`;
+            detailTr.className = "details-row";
+            detailTr.innerHTML = `
+          <td colspan="10">
+            <div class="details-box">
+              ${formatMistakesByRoom(row.details)}
+            </div>
+          </td>
+        `;
+            tbody.appendChild(detailTr);
+          });
+        } catch (err) {
+          status.textContent =
+            "Chyba při načítání dat. Zkontrolujte připojení nebo nasazení skriptu.";
+          console.error(err);
+        }
+      }
+
+      function toggleDetail(index) {
+        const row = document.getElementById(`detail-${index}`);
+        row.style.display =
+          row.style.display === "table-row" ? "none" : "table-row";
+      }
+
+      // Rozdělí text ze sloupce K podle [1], [2], [3], [4], [5] do přehledných bloků
+      function formatMistakesByRoom(detailsStr) {
+        if (!detailsStr || !detailsStr.trim()) {
+          return "<span class='badge-ok'>Bez jediné chyby!</span>";
+        }
+
+        const items = detailsStr
+          .split(";")
+          .map((s) => s.trim())
+          .filter(Boolean);
+        const groups = { 1: [], 2: [], 3: [], 4: [], 5: [], other: [] };
+
+        items.forEach((item) => {
+          const match = item.match(/^\[(\d)\]/);
+          if (match && groups[match[1]]) {
+            groups[match[1]].push(item);
+          } else {
+            groups["other"].push(item);
+          }
+        });
+
+        const roomNames = {
+          1: "Komnata 1 – Zrcadla",
+          2: "Komnata 2 – Truhličky",
+          3: "Komnata 3 – Bludiště",
+          4: "Komnata 4 – Dopisy",
+          5: "Komnata 5 – Váha",
+          other: "Ostatní chyby",
+        };
+
+        let html = "";
+        ["1", "2", "3", "4", "5", "other"].forEach((key) => {
+          if (groups[key].length > 0) {
+            html += `<div class="room-group">
+          <div class="room-title">${roomNames[key]} (${groups[key].length}×)</div>
+          <ul class="mistake-list">
+            ${groups[key].map((m) => `<li>${escapeHtml(m)}</li>`).join("")}
+          </ul>
+        </div>`;
+          }
+        });
+
+        return html;
+      }
+
+      function formatDate(dateVal) {
+        const d = new Date(dateVal);
+        if (isNaN(d.getTime())) return escapeHtml(String(dateVal));
+        return d.toLocaleString("cs-CZ", {
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+        });
+      }
+
+      function escapeHtml(text) {
+        const div = document.createElement("div");
+        div.textContent = text;
+        return div.innerHTML;
+      }
+    </script>
+  </body>
+</html>
