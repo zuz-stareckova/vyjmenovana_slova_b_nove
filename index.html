@@ -3,341 +3,452 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vyjmenovaná slova po B | Výběr dobrodružství</title>
+    <title>Záhada ztraceného B-krystalu – Vyjmenovaná slova po B</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@500;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Rubik:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
-    <style>
-      .hub-wrapper {
-        min-height: 100vh;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        padding: 32px 20px;
-        background:
-          radial-gradient(
-            circle at top,
-            rgba(30, 41, 59, 0.72),
-            rgba(15, 23, 42, 0.92)
-          ),
-          url("hrad.jpg") center/cover no-repeat fixed;
-      }
-
-      .hub-header {
-        text-align: center;
-        max-width: 820px;
-        margin-bottom: 34px;
-      }
-
-      .hub-badge {
-        display: inline-block;
-        background: rgba(251, 191, 36, 0.18);
-        color: #fde047;
-        border: 2px solid rgba(251, 191, 36, 0.55);
-        padding: 6px 18px;
-        border-radius: 999px;
-        font-family: "Fredoka", sans-serif;
-        font-size: 0.95rem;
-        margin-bottom: 12px;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-      }
-
-      .hub-header h1 {
-        font-family: "Fredoka", sans-serif;
-        font-size: clamp(1.9rem, 4vw, 2.8rem);
-        color: #fffbeb;
-        text-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
-        margin-bottom: 10px;
-      }
-
-      .hub-header p {
-        color: #e2e8f0;
-        font-size: 1.1rem;
-        font-weight: 700;
-        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
-      }
-
-      .hub-cards {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-        gap: 24px;
-        width: 100%;
-        max-width: 1040px;
-      }
-
-      .hub-card {
-        background: rgba(255, 251, 235, 0.96);
-        border: 3px solid #f59e0b;
-        border-radius: 26px;
-        padding: 26px 22px;
-        text-align: center;
-        color: #1e293b;
-        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        transition:
-          transform 0.2s ease,
-          box-shadow 0.2s ease;
-      }
-
-      .hub-card:hover {
-        transform: translateY(-6px);
-        box-shadow: 0 22px 44px rgba(0, 0, 0, 0.55);
-      }
-
-      .hub-card.trainer-card {
-        border-color: #10b981;
-        background: linear-gradient(180deg, #ecfdf5 0%, #fffbeb 100%);
-      }
-
-      .hub-card-level {
-        display: inline-block;
-        align-self: center;
-        padding: 4px 14px;
-        border-radius: 999px;
-        font-weight: 800;
-        font-size: 0.85rem;
-        margin-bottom: 12px;
-      }
-
-      .lvl-3 {
-        background: #dcfce7;
-        color: #166534;
-        border: 1.5px solid #22c55e;
-      }
-
-      .lvl-4 {
-        background: #dbeafe;
-        color: #1e40af;
-        border: 1.5px solid #3b82f6;
-      }
-
-      .lvl-home {
-        background: #fef3c7;
-        color: #92400e;
-        border: 1.5px solid #f59e0b;
-      }
-
-      .hub-icon {
-        font-size: 3.1rem;
-        margin-bottom: 8px;
-        line-height: 1.1;
-      }
-
-      .hub-card h2 {
-        font-family: "Fredoka", sans-serif;
-        font-size: 1.5rem;
-        color: #78350f;
-        margin-bottom: 10px;
-      }
-
-      .hub-card p {
-        font-size: 0.98rem;
-        color: #334155;
-        line-height: 1.5;
-        margin-bottom: 18px;
-        flex-grow: 1;
-      }
-
-      .hub-list {
-        list-style: none;
-        text-align: left;
-        background: rgba(254, 243, 199, 0.65);
-        border-radius: 14px;
-        padding: 10px 14px;
-        margin-bottom: 20px;
-        font-size: 0.9rem;
-        color: #451a03;
-        font-weight: 700;
-      }
-
-      .hub-list li {
-        margin-bottom: 4px;
-      }
-
-      .hub-list li:last-child {
-        margin-bottom: 0;
-      }
-
-      .hub-btn {
-        display: block;
-        width: 100%;
-        text-decoration: none;
-        padding: 13px 18px;
-        border-radius: 16px;
-        font-family: "Fredoka", sans-serif;
-        font-size: 1.1rem;
-        color: #1e1b18;
-        background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
-        box-shadow: 0 5px 0 #b45309;
-        transition:
-          filter 0.15s ease,
-          transform 0.15s ease;
-      }
-
-      .hub-btn:hover {
-        filter: brightness(1.06);
-        transform: translateY(-2px);
-      }
-
-      .hub-btn.btn-emerald {
-        background: linear-gradient(180deg, #6ee7b7 0%, #10b981 100%);
-        box-shadow: 0 5px 0 #047857;
-        color: #064e3b;
-      }
-
-      .hub-guide {
-        margin-top: 28px;
-        max-width: 720px;
-        background: rgba(15, 23, 42, 0.85);
-        border: 2px solid rgba(251, 191, 36, 0.45);
-        border-radius: 20px;
-        padding: 14px 20px;
-        display: flex;
-        align-items: center;
-        gap: 16px;
-        color: #f8fafc;
-        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
-      }
-
-      .hub-guide img {
-        width: 62px;
-        height: 62px;
-        border-radius: 50%;
-        object-fit: cover;
-        border: 2.5px solid #fbbf24;
-        flex-shrink: 0;
-      }
-
-      .hub-guide-text {
-        font-size: 0.95rem;
-        line-height: 1.45;
-      }
-
-      @media (max-width: 600px) {
-        .hub-guide {
-          flex-direction: column;
-          text-align: center;
-        }
-      }
-    </style>
   </head>
   <body>
-    <div class="hub-wrapper">
-      <header class="hub-header">
-        <div class="hub-badge">
-          💎 Vyjmenovaná slova po B • Království Češtiny
-        </div>
-        <h1>Vyber si svou výpravu za B-krystalem</h1>
-        <p>
-          Jeden přístupový kód odemyká všechny tři verze. Zvol úroveň nebo
-          procvičovací trenažér:
+    <!-- HORNÍ LIŠTA -->
+    <header id="top-bar" class="top-bar hidden">
+      <div class="top-left">
+        <span class="game-title" id="top-game-title">
+          <img
+            src="icon_crystal.png"
+            alt="Krystal"
+            class="title-icon"
+            onerror="fixImage(this, 'icon_crystal', '💎')"
+          />
+          Záhada B-krystalu
+        </span>
+        <button
+          id="btn-back-map"
+          class="btn-wood btn-small invisible-slot"
+          onclick="showMap()"
+        >
+          🗺️ Mapa hradu
+        </button>
+      </div>
+
+      <div class="code-lock-bar" title="Získané číslice kódu k truhle">
+        <span class="lock-title">🔐 Kód:</span>
+        <span class="code-digit" id="digit-1">?</span>
+        <span class="code-digit" id="digit-2">?</span>
+        <span class="code-digit" id="digit-3">?</span>
+        <span class="code-digit" id="digit-4">?</span>
+        <span class="code-digit" id="digit-5">?</span>
+      </div>
+
+      <div class="top-actions">
+        <span id="player-badge" class="player-tag">Detektiv</span>
+        <button
+          id="btn-sound"
+          class="btn-wood btn-small"
+          onclick="toggleSound()"
+          title="Zapnout/vypnout zvuky"
+        >
+          🔊
+        </button>
+      </div>
+    </header>
+
+    <!-- PEVNÉ TLAČÍTKO PRO OPUŠTĚNÍ HRY VLEVO DOLE -->
+    <button
+      type="button"
+      class="back-to-hub hidden"
+      id="hub-floating-btn"
+      onclick="confirmLeaveGame()"
+    >
+      🚪 Opustit hru
+    </button>
+
+    <!-- POTVRZOVACÍ OKNO PŘI OPUŠTĚNÍ HRY -->
+    <div id="modal-leave-game" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <img
+          src="sova.jpg"
+          alt="Moudrá sova Běla"
+          class="modal-guide-img"
+          onerror="fixImage(this, 'sova', '🦉')"
+        />
+        <h3>Opravdu chceš hru ukončit?</h3>
+        <p class="modal-text">
+          Když se teď vrátíš na výběr hry,
+          <strong>ztratíš všechny rozdělané úkoly a nasbírané číslice</strong>!
+          Přístupový kód ti ale zůstane aktivní.
         </p>
-      </header>
+        <div class="modal-actions">
+          <button class="btn-primary" onclick="closeLeaveModal()">
+            Zůstat ve hře 🏰
+          </button>
+          <button class="btn-wood" onclick="goToHubNow()">
+            Ano, ukončit hru
+          </button>
+        </div>
+      </div>
+    </div>
 
-      <main class="hub-cards">
-        <!-- 1. KARTA: 3. TŘÍDA -->
-        <article class="hub-card">
-          <div>
-            <span class="hub-card-level lvl-3"
-              >🟢 3. třída ZŠ • Základní výprava</span
-            >
-            <div class="hub-icon">🏰</div>
-            <h2>Únikovka: 3. třída</h2>
-            <p>
-              Příběhová úniková hra s 5 komnatami pro začínající detektivy
-              vyjmenovaných slov po B.
-            </p>
-            <ul class="hub-list">
-              <li>✓ 5 komnat + odemykání truhly kódem</li>
-              <li>✓ Základní slovní zásoba a chytáky</li>
-              <li>✓ Tisknutelný diplom po splnění</li>
-            </ul>
+    <!-- 1. KROK: PŘIHLÁŠENÍ A ZADÁNÍ PŘÍSTUPOVÉHO KÓDU -->
+    <section id="screen-login" class="screen intro-hero">
+      <div class="intro-overlay"></div>
+      <div class="intro-card">
+        <img
+          src="sova.jpg"
+          alt="Moudrá sova Běla"
+          class="intro-avatar"
+          onerror="fixImage(this, 'sova', '🦉')"
+        />
+        <div class="intro-badge">💎 Vyjmenovaná slova po B</div>
+        <div id="global-play-counter" class="intro-badge counter-badge">
+          🎮 Odehráno celkem: načítám...
+        </div>
+        <h1>Vstup do hradu Pravopis</h1>
+        <p class="intro-story">
+          Zadej své jméno a přístupový kód od paní učitelky. Jeden kód odemyká
+          únikovku pro 3. i 4. třídu i domácí trenažér!
+        </p>
+
+        <div class="intro-form">
+          <label for="player-name">Jak se jmenuješ, detektive?</label>
+          <input
+            type="text"
+            id="player-name"
+            placeholder="Napiš své jméno (např. Anička, Honzík)..."
+            maxlength="25"
+          />
+          <input
+            type="text"
+            id="class-code"
+            placeholder="🔑 Přístupový kód od paní učitelky"
+            maxlength="20"
+            autocomplete="off"
+          />
+          <div id="login-error" class="login-error hidden"></div>
+          <button
+            class="btn-primary btn-large"
+            id="btn-login"
+            onclick="verifyCodeAndOpenHub()"
+          >
+            Pokračovat k výběru hry 🔑
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. KROK: ROZCESTNÍK – VÝBĚR HRY / ÚROVNĚ / TRENAŽÉRU -->
+    <section id="screen-hub" class="screen intro-hero hidden">
+      <div class="intro-overlay"></div>
+      <div class="hub-card">
+        <div class="hub-header">
+          <img
+            src="sova.jpg"
+            alt="Moudrá sova Běla"
+            class="intro-avatar"
+            onerror="fixImage(this, 'sova', '🦉')"
+          />
+          <div class="hub-badges">
+            <div class="intro-badge" id="hub-user-badge">Vítej, detektive!</div>
+            <div id="hub-play-counter" class="intro-badge counter-badge">
+              🎮 Odehráno celkem: ...
+            </div>
           </div>
-          <a href="3trida.html" class="hub-btn">Spustit 3. třídu ➔</a>
-        </article>
+          <h2>Vyber si svou výpravu za B-krystalem</h2>
+          <p class="intro-story">
+            Černokněžník <strong>Hrubka</strong> ukradl z královské klenotnice
+            Krystal správného pravopisu. Zvol úroveň nebo procvičovací trenažér:
+          </p>
+        </div>
 
-        <!-- 2. KARTA: 4. TŘÍDA -->
-        <article class="hub-card">
-          <div>
-            <span class="hub-card-level lvl-4"
-              >🔵 4. třída ZŠ • Rozšířená výprava</span
-            >
-            <div class="hub-icon">⚔️</div>
-            <h2>Únikovka: 4. třída</h2>
+        <div class="hub-grid">
+          <!-- 4. TŘÍDA -->
+          <div class="hub-option-card active-mode">
+            <div class="mode-tag">⚔️ Úniková hra • 4. třída</div>
+            <h3>Únikovka: 4. třída</h3>
             <p>
               Náročnější hradní výprava s těžšími příbuznými slovy a záludnými
               dvojicemi (být/bít, býlí/bílý).
             </p>
-            <ul class="hub-list">
-              <li>✓ 5 komnat + finální trezor</li>
-              <li>✓ Rozšířená slovní zásoba pro 4. ročník</li>
-              <li>✓ Okamžité vysvětlení každé chyby</li>
-            </ul>
-          </div>
-          <a href="4trida.html" class="hub-btn">Spustit 4. třídu ➔</a>
-        </article>
-
-        <!-- 3. KARTA: DOMÁCÍ TRENAŽÉR -->
-        <article class="hub-card trainer-card">
-          <div>
-            <span class="hub-card-level lvl-home"
-              >🏡 Domácí trenažér • Bez času</span
+            <button
+              class="btn-primary hub-btn"
+              onclick="launchEscapeGame('standard')"
             >
-            <div class="hub-icon">🎯</div>
-            <h2>Volné minihry</h2>
-            <p>
-              Procvičovací aréna s velkou zásobou vět. Dítě si samo vybírá,
-              kterou minihru chce zrovna hrát.
-            </p>
-            <ul class="hub-list">
-              <li>✓ Volný výběr z 5 miniher bez zámku</li>
-              <li>✓ Desítky promíchávaných vět a slov</li>
-              <li>✓ Sbírání hvězdiček + tlačítko „Další sada“</li>
-            </ul>
+              Spustit 4. třídu ➔
+            </button>
           </div>
-          <a href="trenazer.html" class="hub-btn btn-emerald"
-            >Spustit trenažér ➔</a
-          >
-        </article>
-      </main>
 
-      <aside class="hub-guide">
+          <!-- 3. TŘÍDA -->
+          <div class="hub-option-card active-mode">
+            <div class="mode-tag mode-tag-soft">🌱 Lehčí verze • 3. třída</div>
+            <h3>Únikovka: 3. třída</h3>
+            <p>
+              Příběhová úniková hra s 5 komnatami a základní slovní zásobou pro
+              začínající detektivy.
+            </p>
+            <button
+              class="btn-primary hub-btn"
+              onclick="launchEscapeGame('easy')"
+            >
+              Spustit 3. třídu ➔
+            </button>
+          </div>
+
+          <!-- TRENAŽÉR -->
+          <div class="hub-option-card active-mode">
+            <div class="mode-tag mode-tag-trainer">🎯 Trenažér • Minihry</div>
+            <h3>Domácí trenažér</h3>
+            <p>
+              Procvičovací aréna bez času a zámků. Dítě si samo vybírá, kterou
+              minihru chce hrát.
+            </p>
+            <button
+              class="btn-primary hub-btn"
+              onclick="window.location.href = 'trenazer.html'"
+            >
+              Otevřít trenažér 🎯
+            </button>
+          </div>
+        </div>
+
+        <div class="hub-footer-actions">
+          <button
+            class="btn-wood btn-small"
+            onclick="logoutToLogin()"
+            title="Změnit jméno nebo zadat jiný kód"
+          >
+            🔄 Změnit hráče / kód
+          </button>
+          <button
+            class="btn-wood btn-small"
+            onclick="window.location.href = 'vysledky.html'"
+            title="Zobrazit přehled výsledků pro tento kód"
+          >
+            📊 Výsledky třídy
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. HLAVNÍ MAPA HRADU -->
+    <section id="screen-map" class="screen hidden">
+      <div class="map-wrapper">
+        <img
+          src="mapa.jpg"
+          alt="Mapa hradu Pravopis"
+          class="map-bg"
+          onerror="fixImage(this, 'mapa', '')"
+        />
+
+        <button
+          class="map-pin"
+          id="pin-1"
+          style="top: 28%; left: 20%"
+          onclick="openStation(1)"
+        >
+          <div class="pin-circle">
+            <img
+              src="icon_mirrors.png"
+              alt="Komnata zrcadel"
+              onerror="fixImage(this, 'icon_mirrors', '🪞')"
+            />
+          </div>
+          <span class="pin-label">1. Komnata zrcadel</span>
+          <span class="pin-check hidden">✔</span>
+        </button>
+
+        <button
+          class="map-pin"
+          id="pin-2"
+          style="top: 74%; left: 18%"
+          onclick="openStation(2)"
+        >
+          <div class="pin-circle">
+            <img
+              src="icon_box.png"
+              alt="Truhličky slov"
+              onerror="fixImage(this, 'icon_box', '🧰')"
+            />
+          </div>
+          <span class="pin-label">2. Truhličky slov</span>
+          <span class="pin-check hidden">✔</span>
+        </button>
+
+        <button
+          class="map-pin"
+          id="pin-3"
+          style="top: 25%; left: 68%"
+          onclick="openStation(3)"
+        >
+          <div class="pin-circle">
+            <img
+              src="icon_library.png"
+              alt="Hradní bludiště"
+              onerror="fixImage(this, 'icon_library', '📚')"
+            />
+          </div>
+          <span class="pin-label">3. Hradní bludiště</span>
+          <span class="pin-check hidden">✔</span>
+        </button>
+
+        <button
+          class="map-pin"
+          id="pin-4"
+          style="top: 49%; left: 84%"
+          onclick="openStation(4)"
+        >
+          <div class="pin-circle">
+            <img
+              src="icon_lupa.png"
+              alt="Detektivní lupa"
+              onerror="fixImage(this, 'icon_lupa', '🔍')"
+            />
+          </div>
+          <span class="pin-label">4. Detektivní lupa</span>
+          <span class="pin-check hidden">✔</span>
+        </button>
+
+        <button
+          class="map-pin"
+          id="pin-5"
+          style="top: 79%; left: 66%"
+          onclick="openStation(5)"
+        >
+          <div class="pin-circle">
+            <img
+              src="icon_scale.png"
+              alt="Kouzelná váha"
+              onerror="fixImage(this, 'icon_scale', '⚖️')"
+            />
+          </div>
+          <span class="pin-label">5. Kouzelná váha</span>
+          <span class="pin-check hidden">✔</span>
+        </button>
+
+        <button
+          class="map-pin chest-pin locked"
+          id="pin-chest"
+          style="top: 53%; left: 48%"
+          onclick="openChestModal()"
+        >
+          <div class="pin-circle chest-circle">
+            <img
+              src="icon_crystal.png"
+              alt="Truhla s B-krystalem"
+              onerror="fixImage(this, 'icon_crystal', '💎')"
+            />
+          </div>
+          <span class="pin-label" id="chest-label"
+            >🔒 Truhla s krystalem (0/5)</span
+          >
+        </button>
+      </div>
+    </section>
+
+    <!-- 4. OBRAZOVKA STANOVIŠŤ -->
+    <section id="screen-station" class="screen hidden">
+      <div id="station-bg" class="station-bg"></div>
+      <div class="station-container">
+        <div class="station-header">
+          <h2 id="station-title">Název komnaty</h2>
+          <p id="station-desc" class="station-desc">Zadání úkolu</p>
+        </div>
+        <div id="station-body" class="station-body"></div>
+        <div id="station-feedback" class="feedback-box hidden"></div>
+      </div>
+    </section>
+
+    <!-- SPOLEČNÝ PRŮVODCE S BUBLINOU NÁPOVĚDY -->
+    <div id="guide-widget" class="map-guide-widget hidden">
+      <div id="guide-bubble" class="guide-bubble hidden">
+        <button
+          class="bubble-close"
+          onclick="toggleGuideHint()"
+          aria-label="Zavřít"
+        >
+          ×
+        </button>
+        <strong>🦉 Moudrá sova Běla:</strong>
+        <p id="guide-hint">
+          Klikni na kteroukoliv ze 5 komnat na mapě hradu a získej všechny
+          číslice kódu!
+        </p>
+      </div>
+      <button
+        class="guide-avatar-btn"
+        onclick="toggleGuideHint()"
+        title="Klikni pro radu sovy Běly"
+      >
         <img
           src="sova.jpg"
           alt="Moudrá sova Běla"
-          onerror="this.style.display = 'none'"
+          onerror="fixImage(this, 'sova', '🦉')"
         />
-        <div class="hub-guide-text">
-          <strong style="color: #fde047">🦉 Moudrá sova Běla radí:</strong>
-          Hraješ poprvé nebo ve škole? Vyber si
-          <strong>Únikovku pro 3. nebo 4. třídu</strong>. Chceš si jen v klidu
-          procvičovat před písemkou? Klikni na <strong>Domácí trenažér</strong>!
+      </button>
+    </div>
+
+    <!-- 5. VÍTĚZNÝ DIPLOM -->
+    <section id="screen-victory" class="screen intro-hero hidden">
+      <div class="intro-overlay"></div>
+      <div class="diploma-card">
+        <div class="diploma-seal">🏆💎🦉</div>
+        <h2>DIPLOM MISTRA PRAVOPISU</h2>
+        <p class="diploma-subtitle" id="diploma-subtitle">
+          Uděluje se úspěšnému detektivovi
+        </p>
+        <div id="diploma-name" class="diploma-player">Detektiv</div>
+        <p class="diploma-text">
+          Úspěšně jsi porazil černokněžníka Hrubku, zachránil
+          <strong>Krystal správného pravopisu</strong> a skvěle zvládl
+          <strong>vyjmenovaná slova po B</strong>!
+        </p>
+        <div id="diploma-stats" class="diploma-stats"></div>
+        <div class="modal-actions">
+          <button class="btn-wood" onclick="window.print()">
+            🖨️ Vytisknout diplom
+          </button>
+          <button class="btn-primary" onclick="goToHubNow()">
+            Zpět na výběr hry 🏰
+          </button>
         </div>
-      </aside>
+      </div>
+    </section>
+
+    <!-- MODÁLNÍ OKNO FINÁLNÍHO ZÁMKU -->
+    <div id="modal-chest" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <img
+          src="icon_crystal.png"
+          alt="Truhla s B-krystalem"
+          class="modal-chest-img"
+          onerror="fixImage(this, 'icon_crystal', '💎')"
+        />
+        <h3>Odemkni truhlu s B-krystalem</h3>
+        <p class="modal-text">
+          Zadej 5 číslic, které jsi získal v komnatách hradu Pravopis:
+        </p>
+        <input
+          type="text"
+          id="final-code-input"
+          class="code-input"
+          maxlength="5"
+          inputmode="numeric"
+          placeholder="?????"
+        />
+        <div id="chest-error" class="feedback-box err hidden">
+          Zámek cvakl, ale neotevřel se. Zkontroluj číslice nahoře v liště!
+        </div>
+        <div class="modal-actions">
+          <button class="btn-wood" onclick="closeChestModal()">Zavřít</button>
+          <button class="btn-primary" onclick="checkChestCode()">
+            Odemknout truhlu 🔓
+          </button>
+        </div>
+      </div>
     </div>
-    <div style="text-align: center; margin-top: 25px">
-      <a
-        href="vysledky.html"
-        style="
-          display: inline-block;
-          padding: 10px 20px;
-          background: rgba(255, 255, 255, 0.15);
-          color: #fff;
-          border: 1px solid rgba(255, 255, 255, 0.4);
-          border-radius: 8px;
-          text-decoration: none;
-          font-weight: 600;
-        "
-      >
-        📊 Výsledky třídy (pro učitele)
-      </a>
-    </div>
+
+    <script src="game.js"></script>
   </body>
 </html>

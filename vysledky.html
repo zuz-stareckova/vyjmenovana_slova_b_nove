@@ -3,309 +3,285 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Výsledky třídy – Úniková hra (Vyjmenovaná slova po B)</title>
+    <title>Výsledky třídy – Vyjmenovaná slova po B</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Rubik:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
     <style>
+      html,
       body {
-        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-        background-color: #f4f6f9;
-        color: #2c3e50;
-        margin: 0;
-        padding: 20px;
+        overflow-y: auto;
       }
-      .container {
-        max-width: 1050px;
-        margin: 0 auto;
-        background: #ffffff;
-        padding: 30px;
-        border-radius: 12px;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+
+      .res-wrap {
+        max-width: 1120px;
+        margin: 78px auto 90px;
+        padding: 0 18px;
       }
-      h1 {
-        margin-top: 0;
-        color: #1a252f;
-        font-size: 24px;
+
+      .res-card {
+        background: rgba(15, 23, 42, 0.94);
+        border: 2.5px solid #fbbf24;
+        border-radius: 22px;
+        padding: 22px;
+        margin-bottom: 18px;
       }
-      .search-box {
+
+      .res-controls {
         display: flex;
         gap: 10px;
-        margin-bottom: 25px;
         flex-wrap: wrap;
+        justify-content: center;
+        margin-top: 12px;
       }
-      input[type="text"] {
-        padding: 12px 16px;
-        font-size: 16px;
-        border: 2px solid #dce1e7;
-        border-radius: 8px;
-        text-transform: uppercase;
-        width: 240px;
+
+      .res-controls input {
+        padding: 10px 14px;
+        border-radius: 12px;
+        border: 2px solid #fbbf24;
+        font-weight: 800;
+        text-align: center;
+        min-width: 220px;
       }
-      button {
-        padding: 12px 22px;
-        font-size: 16px;
-        background-color: #2980b9;
-        color: white;
-        border: none;
-        border-radius: 8px;
-        cursor: pointer;
-        font-weight: 600;
+
+      .table-scroll {
+        overflow-x: auto;
+        margin-top: 14px;
       }
-      button:hover {
-        background-color: #1f6391;
-      }
-      button.detail-btn {
-        padding: 6px 12px;
-        font-size: 13px;
-        background-color: #eef2f7;
-        color: #2980b9;
-        border: 1px solid #cbd5e1;
-      }
-      button.detail-btn:hover {
-        background-color: #dce6f2;
-      }
+
       table {
         width: 100%;
         border-collapse: collapse;
-        margin-top: 10px;
+        background: rgba(255, 251, 235, 0.98);
+        color: #1e293b;
+        border-radius: 14px;
+        overflow: hidden;
       }
+
       th,
       td {
-        padding: 12px 10px;
+        padding: 10px 10px;
         text-align: left;
-        border-bottom: 1px solid #e2e8f0;
+        border-bottom: 1px solid #fde68a;
+        font-size: 0.9rem;
+        vertical-align: top;
       }
+
       th {
-        background-color: #f8fafc;
-        font-weight: 600;
-        color: #475569;
+        background: #f59e0b;
+        color: #1e1b18;
+        font-family: "Rubik", sans-serif;
+        white-space: nowrap;
       }
-      .badge-ok {
-        color: #16a34a;
-        font-weight: bold;
+
+      td.num,
+      th.num {
+        text-align: center;
+        white-space: nowrap;
       }
-      .badge-warn {
-        color: #d97706;
-        font-weight: bold;
-      }
-      .badge-err {
-        color: #dc2626;
-        font-weight: bold;
-      }
-      .details-row {
-        display: none;
-        background-color: #f8fafc;
-      }
-      .details-box {
-        padding: 15px;
-        border-left: 4px solid #2980b9;
-        margin: 5px 0;
-      }
-      .room-group {
-        margin-bottom: 10px;
-      }
-      .room-title {
-        font-weight: bold;
-        color: #1e3a8a;
-        margin-bottom: 4px;
-      }
-      .mistake-list {
-        margin: 0;
-        padding-left: 20px;
-        font-size: 14px;
-        line-height: 1.5;
-      }
-      #status {
-        margin-bottom: 15px;
-        font-weight: 500;
-        color: #64748b;
+
+      tr:last-child td {
+        border-bottom: none;
       }
     </style>
   </head>
   <body>
-    <div class="container">
-      <h1>Přehled výsledků třídy – Vyjmenovaná slova po B</h1>
-      <p>
-        Zadejte přístupový kód své třídy pro zobrazení výsledků žáků a rozpisu
-        chyb podle komnat.
-      </p>
-
-      <div class="search-box">
-        <input
-          type="text"
-          id="classCode"
-          placeholder="Např. TEST nebo TRIDA3A"
-        />
-        <button onclick="loadResults()">Zobrazit výsledky</button>
+    <header class="top-bar">
+      <div class="top-left">
+        <span class="game-title">
+          <img
+            src="icon_crystal.png"
+            alt="Krystal"
+            class="title-icon"
+            onerror="this.style.display = 'none'"
+          />
+          Výsledky třídy – B-krystal
+        </span>
       </div>
+      <div class="top-actions">
+        <button
+          class="btn-wood btn-small"
+          onclick="window.location.href = 'index.html'"
+        >
+          🏰 Zpět na výběr hry
+        </button>
+      </div>
+    </header>
 
-      <div id="status"></div>
+    <main class="res-wrap">
+      <section class="res-card" style="text-align: center">
+        <h1>📊 Přehled výsledků třídy</h1>
+        <p style="color: #cbd5e1; margin-top: 6px; font-weight: 700">
+          Zadej přístupový kód třídy od paní učitelky pro zobrazení výsledků.
+        </p>
+        <div class="res-controls">
+          <input
+            type="text"
+            id="code-input"
+            placeholder="Přístupový kód třídy"
+            maxlength="20"
+          />
+          <button class="btn-primary" onclick="loadResults()">
+            Načíst výsledky 🔍
+          </button>
+        </div>
+        <div
+          id="res-status"
+          class="feedback-box hidden"
+          style="margin-top: 12px"
+        ></div>
+      </section>
 
-      <table id="resultsTable" style="display: none">
-        <thead>
-          <tr>
-            <th>Datum</th>
-            <th>Žák</th>
-            <th>Čas</th>
-            <th>Celkem chyb</th>
-            <th>K1</th>
-            <th>K2</th>
-            <th>K3</th>
-            <th>K4</th>
-            <th>K5</th>
-            <th>Rozbor</th>
-          </tr>
-        </thead>
-        <tbody id="tableBody"></tbody>
-      </table>
-    </div>
+      <section id="res-table-card" class="res-card hidden">
+        <h2 id="res-heading">Výsledky</h2>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Kdy hrál</th>
+                <th>Jméno</th>
+                <th class="num">Čas</th>
+                <th class="num">Chyby celkem</th>
+                <th class="num" title="Komnata zrcadel">K1</th>
+                <th class="num" title="Truhličky slov">K2</th>
+                <th class="num" title="Hradní bludiště">K3</th>
+                <th class="num" title="Detektivní lupa">K4</th>
+                <th class="num" title="Kouzelná váha">K5</th>
+                <th>Detail chyb</th>
+              </tr>
+            </thead>
+            <tbody id="res-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
 
+    <button
+      type="button"
+      class="back-to-hub"
+      onclick="window.location.href = 'index.html'"
+    >
+      ← Zpět na rozcestník
+    </button>
+
+    <
     <script>
-      const API_URL =
+      const GOOGLE_SHEET_URL =
         "https://script.google.com/macros/s/AKfycbwrzH8HhdeTtNlWxYnG4SlunbOXVE0tK2jIbLyiNk7Oc162-MSdju8kFh81Bb7hzPnPnw/exec";
+
+      function showStatus(msg, isOk) {
+        const el = document.getElementById("res-status");
+        el.textContent = msg;
+        el.className = "feedback-box " + (isOk ? "ok" : "err");
+        el.classList.remove("hidden");
+      }
+
+      function formatDate(raw) {
+        if (!raw) return "-";
+        const str = String(raw).trim();
+
+        // Pokud je v tabulce český text typu "25. 12. 2026 14:30:00"
+        const czMatch = str.match(/^(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})/);
+        if (czMatch) {
+          const day = String(czMatch[1]).padStart(2, "0");
+          const month = String(czMatch[2]).padStart(2, "0");
+          const year = czMatch[3];
+          return `${day}.${month}.${year}`;
+        }
+
+        // Standardní formát z Google Sheets (ISO datum)
+        const d = new Date(raw);
+        if (Number.isNaN(d.getTime())) return str;
+
+        const day = String(d.getDate()).padStart(2, "0");
+        const month = String(d.getMonth() + 1).padStart(2, "0");
+        const year = d.getFullYear();
+        return `${day}.${month}.${year}`;
+      }
 
       async function loadResults() {
         const code = document
-          .getElementById("classCode")
+          .getElementById("code-input")
           .value.trim()
           .toUpperCase();
-        const status = document.getElementById("status");
-        const table = document.getElementById("resultsTable");
-        const tbody = document.getElementById("tableBody");
-
         if (!code) {
-          status.textContent = "Zadejte prosím kód třídy.";
+          showStatus("Zadej prosím přístupový kód.", false);
           return;
         }
 
-        status.textContent = "Načítám výsledky...";
-        table.style.display = "none";
-        tbody.innerHTML = "";
-
+        showStatus("⏳ Načítám výsledky...", true);
         try {
-          const response = await fetch(
-            `${API_URL}?code=${encodeURIComponent(code)}`,
+          const res = await fetch(
+            `${GOOGLE_SHEET_URL}?code=${encodeURIComponent(code)}`,
           );
-          const data = await response.json();
+          const data = await res.json();
+          const rows = Array.isArray(data.results) ? data.results : [];
 
-          if (!data.results || data.results.length === 0) {
-            status.textContent = `Pro kód „${code}“ zatím nebyly nalezeny žádné záznamy.`;
+          if (rows.length === 0) {
+            document.getElementById("res-table-card").classList.add("hidden");
+            showStatus(
+              "Pro tento kód zatím nejsou žádné uložené výsledky.",
+              false,
+            );
             return;
           }
 
-          status.textContent = `Nalezeno záznamů: ${data.results.length}`;
-          table.style.display = "table";
-
           // Nejnovější výsledky nahoře
-          data.results.reverse().forEach((row, index) => {
-            const formattedDate = formatDate(row.date);
-            const errClass =
-              row.totalErrors === 0
-                ? "badge-ok"
-                : row.totalErrors <= 10
-                  ? "badge-warn"
-                  : "badge-err";
+          rows.reverse();
 
-            const tr = document.createElement("tr");
-            tr.innerHTML = `
-          <td>${formattedDate}</td>
-          <td><strong>${escapeHtml(row.name)}</strong></td>
-          <td>${escapeHtml(row.time)}</td>
-          <td class="${errClass}">${row.totalErrors}</td>
-          <td>${row.k1}</td>
-          <td>${row.k2}</td>
-          <td>${row.k3}</td>
-          <td>${row.k4}</td>
-          <td>${row.k5}</td>
-          <td><button class="detail-btn" onclick="toggleDetail(${index})">Detail chyb</button></td>
-        `;
-            tbody.appendChild(tr);
+          document.getElementById("res-heading").textContent =
+            `Výsledky pro kód: ${code} (${rows.length})`;
 
-            const detailTr = document.createElement("tr");
-            detailTr.id = `detail-${index}`;
-            detailTr.className = "details-row";
-            detailTr.innerHTML = `
-          <td colspan="10">
-            <div class="details-box">
-              ${formatMistakesByRoom(row.details)}
-            </div>
-          </td>
-        `;
-            tbody.appendChild(detailTr);
+          document.getElementById("res-tbody").innerHTML = rows
+            .map(
+              (r) => `
+                <tr>
+                  <td>${formatDate(r.date)}</td>
+                  <td><strong>${r.name || "-"}</strong></td>
+                  <td class="num">${String(r.time || "-").replace(/^'/, "")}</td>
+                  <td class="num"><strong>${r.totalErrors ?? 0}</strong></td>
+                  <td class="num">${r.k1 ?? 0}</td>
+                  <td class="num">${r.k2 ?? 0}</td>
+                  <td class="num">${r.k3 ?? 0}</td>
+                  <td class="num">${r.k4 ?? 0}</td>
+                  <td class="num">${r.k5 ?? 0}</td>
+                  <td>${r.details || "Bez chyb"}</td>
+                </tr>
+              `,
+            )
+            .join("");
+
+          document.getElementById("res-table-card").classList.remove("hidden");
+          document.getElementById("res-status").classList.add("hidden");
+        } catch (_) {
+          showStatus(
+            "Nepodařilo se načíst výsledky. Zkontroluj připojení nebo nastavení Apps Scriptu.",
+            false,
+          );
+        }
+      }
+
+      window.addEventListener("DOMContentLoaded", () => {
+        const saved = sessionStorage.getItem("bkrystal_auth");
+        if (saved) {
+          try {
+            const p = JSON.parse(saved);
+            if (p.classCode) {
+              document.getElementById("code-input").value = p.classCode;
+              loadResults();
+            }
+          } catch (_) {}
+        }
+        document
+          .getElementById("code-input")
+          .addEventListener("keydown", (e) => {
+            if (e.key === "Enter") loadResults();
           });
-        } catch (err) {
-          status.textContent =
-            "Chyba při načítání dat. Zkontrolujte připojení nebo nasazení skriptu.";
-          console.error(err);
-        }
-      }
-
-      function toggleDetail(index) {
-        const row = document.getElementById(`detail-${index}`);
-        row.style.display =
-          row.style.display === "table-row" ? "none" : "table-row";
-      }
-
-      // Rozdělí text ze sloupce K podle [1], [2], [3], [4], [5] do přehledných bloků
-      function formatMistakesByRoom(detailsStr) {
-        if (!detailsStr || !detailsStr.trim()) {
-          return "<span class='badge-ok'>Bez jediné chyby!</span>";
-        }
-
-        const items = detailsStr
-          .split(";")
-          .map((s) => s.trim())
-          .filter(Boolean);
-        const groups = { 1: [], 2: [], 3: [], 4: [], 5: [], other: [] };
-
-        items.forEach((item) => {
-          const match = item.match(/^\[(\d)\]/);
-          if (match && groups[match[1]]) {
-            groups[match[1]].push(item);
-          } else {
-            groups["other"].push(item);
-          }
-        });
-
-        const roomNames = {
-          1: "Komnata 1 – Zrcadla",
-          2: "Komnata 2 – Truhličky",
-          3: "Komnata 3 – Bludiště",
-          4: "Komnata 4 – Dopisy",
-          5: "Komnata 5 – Váha",
-          other: "Ostatní chyby",
-        };
-
-        let html = "";
-        ["1", "2", "3", "4", "5", "other"].forEach((key) => {
-          if (groups[key].length > 0) {
-            html += `<div class="room-group">
-          <div class="room-title">${roomNames[key]} (${groups[key].length}×)</div>
-          <ul class="mistake-list">
-            ${groups[key].map((m) => `<li>${escapeHtml(m)}</li>`).join("")}
-          </ul>
-        </div>`;
-          }
-        });
-
-        return html;
-      }
-
-      function formatDate(dateVal) {
-        const d = new Date(dateVal);
-        if (isNaN(d.getTime())) return escapeHtml(String(dateVal));
-        return d.toLocaleString("cs-CZ", {
-          day: "2-digit",
-          month: "2-digit",
-          year: "numeric",
-          hour: "2-digit",
-          minute: "2-digit",
-        });
-      }
-
-      function escapeHtml(text) {
-        const div = document.createElement("div");
-        div.textContent = text;
-        return div.innerHTML;
-      }
+      });
     </script>
   </body>
 </html>
