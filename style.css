@@ -413,7 +413,8 @@ h3 {
   padding: 12px 18px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
+  gap: 16px;
   overflow-y: auto;
 }
 
