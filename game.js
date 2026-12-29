@@ -512,7 +512,8 @@ function renderMirrors(container) {
 
   function draw() {
     const q = questions[idx];
-    state.currentHint = q.h;
+    // Významy slov se zobrazí v nápovědě sovy Běly
+    state.currentHint = `${q.l[0]} ${q.l[1]} × ${q.r[0]} ${q.r[1]}. ${q.h}`;
     container.innerHTML = `
       <div class="mirror-sentence-box">
         <div class="step-counter">Věta ${idx + 1} z ${questions.length}</div>
@@ -521,11 +522,9 @@ function renderMirrors(container) {
       <div class="mirrors-row">
         <button class="mirror-btn" data-side="left">
           <span class="mirror-word">${q.l[0]}</span>
-          <span class="mirror-sub">${q.l[1]}</span>
         </button>
         <button class="mirror-btn" data-side="right">
           <span class="mirror-word">${q.r[0]}</span>
-          <span class="mirror-sub">${q.r[1]}</span>
         </button>
       </div>
     `;
@@ -1007,7 +1006,7 @@ function renderMaze(container) {
             hint: "„bývalí“ i „bytu“ mají Y.",
           },
           bad: {
-            label: "Naši bívalí sousedé se odstěhovali do nového bitu.",
+            label: "Bívalí žáci naší školy jsou úspěšnýmí sportovci.",
             hint: "„bývalí“ a „bytu“ mají Y.",
           },
         },
@@ -1544,6 +1543,10 @@ function renderScale(container) {
 
   window._scalePick = (optIdx) => {
     if (balanced) return;
+    if (document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
+
     const o = riddles[idx].options[optIdx];
     picked = o.text;
 
@@ -1595,7 +1598,7 @@ function renderScale(container) {
           ${r.options
             .map(
               (opt, i) =>
-                `<button class="flour-sack-btn" onclick="window._scalePick(${i})">⚖️ ${opt.text}</button>`,
+                `<button type="button" class="flour-sack-btn" onclick="this.blur(); window._scalePick(${i})">⚖️ ${opt.text}</button>`,
             )
             .join("")}
         </div>

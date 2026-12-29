@@ -711,13 +711,14 @@ function renderCurrentTask() {
   const content = document.getElementById("arena-content");
 
   if (task.type === "mirrors") {
+    const opts = shuffle(task.options);
     content.innerHTML = `
       <div class="archery-sentence-card" style="margin-bottom: 14px;">
         <div class="step-counter">Vyber správné slovo do věty</div>
         <div>${task.sentence}</div>
       </div>
       <div class="trainer-options-grid">
-        ${task.options
+        ${opts
           .map(
             (opt) => `
           <button class="trainer-choice-btn" data-opt="${opt}" onclick="handleChoice(this, '${opt}')">

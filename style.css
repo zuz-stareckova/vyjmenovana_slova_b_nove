@@ -1125,3 +1125,14 @@ h3 {
     gap: 6px;
   }
 }
+
+@media (hover: hover) {
+  .flour-sack-btn:hover {
+    background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%);
+    transform: translateY(-3px);
+  }
+}
+
+.flour-sack-btn:focus {
+  outline: none;
+}
