@@ -12,6 +12,7 @@ const FINAL_CODE = "37194";
 const state = {
   playerName: "Detektiv",
   classCode: "",
+  sessionId: "", // <-- přidat tento řádek
   mode: "standard", // "standard" = 4. třída, "easy" = 3. třída
   startTime: 0,
   completed: { 1: false, 2: false, 3: false, 4: false, 5: false },
@@ -93,6 +94,7 @@ function trackGamePlay(modeName) {
     headers: { "Content-Type": "text/plain;charset=utf-8" },
     body: JSON.stringify({
       event: "start_game",
+      sessionId: state.sessionId, // <-- přidat tento řádek
       code: state.classCode || "Volná hra",
       name: state.playerName,
       game: "Vyjmenovaná slova po B",
@@ -150,6 +152,7 @@ function recordMistake(stationName, detail) {
   if (!state.mistakeDetails.includes(entry)) {
     state.mistakeDetails.push(entry);
   }
+  sendResultsToGoogleSheet(false); // <-- přidat tento řádek
 }
 
 /* === PŘIHLÁŠENÍ KÓDEM A ROZCESTNÍK === */
@@ -264,6 +267,7 @@ function resetGameProgress() {
 function launchEscapeGame(mode = "standard") {
   state.mode = mode;
   resetGameProgress();
+  state.sessionId = `esc_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`; // <-- přidat tento řádek
   trackGamePlay(mode);
   state.startTime = Date.now();
 
@@ -1633,20 +1637,25 @@ function checkChestCode() {
   }
 }
 
-function sendResultsToGoogleSheet() {
-  if (!GOOGLE_SHEET_URL || state.resultsSent) return;
-  state.resultsSent = true;
+function sendResultsToGoogleSheet(isFinished = true) {
+  if (!GOOGLE_SHEET_URL) return;
+  if (isFinished && state.resultsSent) return;
+  if (isFinished) state.resultsSent = true;
+
   const elapsedSec = Math.max(
     1,
     Math.round((Date.now() - (state.startTime || Date.now())) / 1000),
   );
-  const timeFormatted = `'${Math.floor(elapsedSec / 60)}:${String(elapsedSec % 60).padStart(2, "0")}`;
+  const timeFormatted = isFinished
+    ? `'${Math.floor(elapsedSec / 60)}:${String(elapsedSec % 60).padStart(2, "0")}`
+    : `Rozehráno (${Object.values(state.completed).filter(Boolean).length}/5)`;
 
   fetch(GOOGLE_SHEET_URL, {
     method: "POST",
     mode: "no-cors",
     headers: { "Content-Type": "text/plain;charset=utf-8" },
     body: JSON.stringify({
+      sessionId: state.sessionId,
       code: state.classCode || "Volná hra",
       name: state.playerName,
       game: "Vyjmenovaná slova po B",
