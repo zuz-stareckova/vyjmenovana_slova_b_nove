@@ -1,11 +1,15 @@
 /* ==========================================================================
    POHÁDKOVÝ TRENAŽÉR – Vyjmenovaná slova po B
-   5 stanovišť × sady po 6 úkolech + Velký mix
-   + průběžné ukládání výsledků do Google Sheets podle sessionId
+   5 stanovišť × 6 jedinečných sad (po 6 úkolech) + 7. sada 🎲 Náhodný výběr
+   + Velký mix + průběžné ukládání výsledků do Google Sheets podle sessionId
    ========================================================================== */
 
 const GOOGLE_SHEET_URL =
   "https://script.google.com/macros/s/AKfycbwrzH8HhdeTtNlWxYnG4SlunbOXVE0tK2jIbLyiNk7Oc162-MSdju8kFh81Bb7hzPnPnw/exec";
+
+const TOTAL_FIXED_SETS = 6; // Sady 1–6 jsou jedinečné
+const RANDOM_SET_IDX = 6; // Index 6 = 7. sada (🎲 Náhodný výběr z prvních 6 sad)
+const TASKS_PER_SET = 6;
 
 const trainerState = {
   playerName: "Detektiv",
@@ -95,6 +99,12 @@ function syncTrainerProgress(isFinished = false) {
   const mBySt = stNum ? { [stNum]: mistakesCount } : {};
   const discTitle =
     DISCIPLINE_META[trainerState.discipline]?.title || "Trenažér po B";
+  const setLabel =
+    trainerState.discipline === "mix"
+      ? ""
+      : trainerState.setIdx === RANDOM_SET_IDX
+        ? " – Náhodný výběr"
+        : ` – Sada ${trainerState.setIdx + 1}`;
   const mistakesText = trainerState.mistakeDetails.length
     ? ` | chyby: ${trainerState.mistakeDetails.join(", ")}`
     : "";
@@ -113,71 +123,105 @@ function syncTrainerProgress(isFinished = false) {
       timeFormatted: statusText,
       totalMistakes: mistakesCount,
       mistakesByStation: mBySt,
-      mistakeDetails: `${discTitle} – Sada ${trainerState.setIdx + 1} (${trainerState.correct}/${answeredCount})${mistakesText}`,
+      mistakeDetails: `${discTitle}${setLabel} (${trainerState.correct}/${answeredCount})${mistakesText}`,
       hintsSummary: "0×",
       modeLabel: "Trenažér po B",
     }),
   }).catch(() => {});
 }
 
-/* === BANKA ÚLOH PRO VYJMENOVANÁ SLOVA PO B === */
+/* ==========================================================================
+   BANKA ÚLOH – 6 JEDINEČNÝCH SAD PO 6 ÚKOLECH V KAŽDÉ KOMNATĚ (36 / komnata)
+   ========================================================================== */
 const BANK = {
+  /* ---------------- 1. KOMNATA ZRCADEL (být/bít a dvojice) ---------------- */
   mirrors: [
     // Sada 1
     {
-      sentence: "Chci ___ dobrým kamarádem.",
+      sentence: "V neděli chceme ___ všichni doma a hrát stolní hry.",
       options: ["být", "bít"],
       correct: "být",
-      explain: "„být“ = existovat (vyjmenované slovo po B).",
+      explain: "„být“ = existovat, nacházet se (vyjmenované slovo po B).",
     },
     {
-      sentence: "Zvon na věži začal hlasitě ___.",
-      options: ["bít", "být"],
-      correct: "bít",
-      explain: "„bít“ = tlouct, odbíjet → měkké í.",
+      sentence: "Musím si ___ vybitý mobil, abych mohl zavolat domů.",
+      options: ["dobít", "dobýt"],
+      correct: "dobít",
+      explain: "Doplnit energii do baterie → „dobít“ (měkké í).",
     },
     {
-      sentence: "Na louce roste jen vysoké ___.",
+      sentence: "Na opuštěné zahradě rostlo jen vysoké ___ a bodláčí.",
       options: ["býlí", "bílý"],
       correct: "býlí",
       explain: "„býlí“ = plevel (souvisí se slovem bylina).",
     },
     {
-      sentence: "Princ přijel na ___ koni.",
+      sentence: "Princ přijel na sněhově ___ koni.",
       options: ["bílém", "býlém"],
       correct: "bílém",
       explain: "Barva „bílý“ má měkké í.",
     },
     {
-      sentence: "Slepice si sedly na dřevěné ___.",
+      sentence: "Slepice v kurníku si na noc sedly na dřevěné ___.",
       options: ["bidlo", "bydlo"],
       correct: "bidlo",
       explain: "Tyč v kurníku je „bidlo“ (měkké i).",
     },
     {
-      sentence: "Musím si ___ vybitý mobil.",
-      options: ["nabít", "nabýt"],
-      correct: "nabít",
-      explain: "Doplnit energii → „nabít“ (měkké í).",
+      sentence: "Starý hradní orloj v poledne hlasitě ___ dvanáctkrát.",
+      options: ["bil", "byl"],
+      correct: "bil",
+      explain: "Hodiny tloukly / odbíjely → „bil“ (měkké i).",
     },
     // Sada 2
     {
-      sentence: "Vojsko se pokusilo ___ starý hrad.",
+      sentence: "Rytíři se pokusili ___ nedobytnou kamennou pevnost.",
       options: ["dobýt", "dobít"],
       correct: "dobýt",
-      explain: "Obsadit, získat → „dobýt“ (tvrdé ý).",
+      explain: "Obsadit, získat bojem → „dobýt“ (tvrdé ý).",
     },
     {
-      sentence: "Po dešti v řece může ___ vody.",
+      sentence: "Po jarních deštích může v potoce ___ hodně vody.",
       options: ["přibýt", "přibít"],
       correct: "přibýt",
       explain: "Zvětšit množství → „přibýt“ (tvrdé ý).",
     },
     {
-      sentence: "Tesař musel ___ uvolněné prkno.",
+      sentence: "Tesař musel pevně ___ uvolněné prkno na mostě.",
       options: ["přibít", "přibýt"],
       correct: "přibít",
       explain: "Upevnit tlučením hřebíku → „přibít“ (měkké í).",
+    },
+    {
+      sentence: "Zámecký pán dokázal poctivou prací ___ velké bohatství.",
+      options: ["nabýt", "nabít"],
+      correct: "nabýt",
+      explain: "Získat majetek → „nabýt“ (tvrdé ý).",
+    },
+    {
+      sentence: "Myslivec musel před lovem opatrně ___ svou pušku.",
+      options: ["nabít", "nabýt"],
+      correct: "nabít",
+      explain: "Vložit náboj do zbraně → „nabít“ (měkké í).",
+    },
+    {
+      sentence: "Kde jsi ___ celé dopoledne, když jsme tě hledali?",
+      options: ["byl", "bil"],
+      correct: "byl",
+      explain: "Tvar vyjmenovaného slova BÝT → tvrdé y.",
+    },
+    // Sada 3
+    {
+      sentence: "Kuba se snažil ___ úkol co nejrychleji a udělal chyby.",
+      options: ["odbýt", "odbít"],
+      correct: "odbýt",
+      explain: "Udělat něco nedbale → „odbýt“ (tvrdé ý).",
+    },
+    {
+      sentence: "Na věži kostela právě začal zvon ___ poledne.",
+      options: ["odbíjet", "odbýjet"],
+      correct: "odbíjet",
+      explain: "Zvon tluče, oznamuje čas → měkké í.",
     },
     {
       sentence: "Na pastvě se pase velký hnědý ___.",
@@ -186,7 +230,7 @@ const BANK = {
       explain: "„býk“ je vyjmenované slovo po B.",
     },
     {
-      sentence: "V maštali hlasitě řehtala ___.",
+      sentence: "V maštali hlasitě řehtala mladá ___.",
       options: ["kobyla", "kobila"],
       correct: "kobyla",
       explain: "„kobyla“ je vyjmenované slovo po B.",
@@ -197,30 +241,61 @@ const BANK = {
       correct: "dobytka",
       explain: "„dobytek“ je vyjmenované slovo po B.",
     },
-    // Sada 3
     {
-      sentence: "Poctivou prací dokázal ___ velké bohatství.",
-      options: ["nabýt", "nabít"],
-      correct: "nabýt",
-      explain: "Získat majetek → „nabýt“ (tvrdé ý).",
-    },
-    {
-      sentence: "Pálí ho dobré ___.",
-      options: ["bydlo", "bidlo"],
-      correct: "bydlo",
-      explain: "„bydlo“ znamená dobrý domov/živobytí.",
-    },
-    {
-      sentence: "Zajíci rádi okusují mladé ___.",
-      options: ["býlí", "bílí"],
-      correct: "býlí",
-      explain: "„býlí“ = plevel, rostlina.",
-    },
-    {
-      sentence: "V kuchyni máme úplně nový ___.",
+      sentence: "V kuchyni máme úplně nový dubový ___.",
       options: ["nábytek", "nábitek"],
       correct: "nábytek",
       explain: "„nábytek“ je vyjmenované slovo po B.",
+    },
+    // Sada 4
+    {
+      sentence: "Stará babička vzpomínala na své skromné ___.",
+      options: ["bydlo", "bidlo"],
+      correct: "bydlo",
+      explain: "„bydlo“ znamená domov / živobytí (tvrdé y).",
+    },
+    {
+      sentence: "Papoušek vesele poskakoval po svém dřevěném ___.",
+      options: ["bidle", "bydle"],
+      correct: "bidle",
+      explain: "Tyč pro ptáky je „bidlo“ (měkké i).",
+    },
+    {
+      sentence: "Čtením knížek můžeš ___ spoustu nových vědomostí.",
+      options: ["nabýt", "nabít"],
+      correct: "nabýt",
+      explain: "Získat znalosti → „nabýt“ (tvrdé ý).",
+    },
+    {
+      sentence: "Nezapomeň si na výlet ___ čelovku i powerbanku.",
+      options: ["nabít", "nabýt"],
+      correct: "nabít",
+      explain: "Doplnit energii → „nabít“ (měkké í).",
+    },
+    {
+      sentence: "Do tábora nám včera ___ tři noví táborníci.",
+      options: ["přibyli", "přibili"],
+      correct: "přibyli",
+      explain: "Přišli navíc, je jich víc → tvrdé y.",
+    },
+    {
+      sentence: "Dělníci začali ___ dřevěnou ceduli na kůl.",
+      options: ["přibíjet", "přibývat"],
+      correct: "přibíjet",
+      explain: "Připevňovat hřebíkem → měkké í.",
+    },
+    // Sada 5
+    {
+      sentence: "Zámecký kovář silně ___ do rozžhaveného železa.",
+      options: ["bil", "byl"],
+      correct: "bil",
+      explain: "Tloukl kladivem → „bil“ (měkké i).",
+    },
+    {
+      sentence: "V našem domě ___ vždycky veselo, když přijede babička.",
+      options: ["bývá", "bívá"],
+      correct: "bývá",
+      explain: "Od vyjmenovaného slova BÝT → tvrdé ý.",
     },
     {
       sentence: "Na zámku jsme obdivovali starý lidový ___.",
@@ -229,13 +304,63 @@ const BANK = {
       explain: "„obyčej“ je vyjmenované slovo po B.",
     },
     {
-      sentence: "V ZOO jsme viděli mohutného ___.",
+      sentence: "V ZOO jsme viděli mohutného amerického ___.",
       options: ["bizona", "byzona"],
       correct: "bizona",
       explain: "„bizon“ je cizí slovo s měkkým i.",
     },
+    {
+      sentence: "Horníci museli hluboko pod zemí ___ vzácnou rudu.",
+      options: ["dobývat", "dobíjet"],
+      correct: "dobývat",
+      explain: "Těžit, získávat → „dobývat“ (tvrdé ý).",
+    },
+    {
+      sentence: "Před odjezdem si ještě musím ___ baterii v tabletu.",
+      options: ["dobít", "dobýt"],
+      correct: "dobít",
+      explain: "Doplnit energii → „dobít“ (měkké í).",
+    },
+    // Sada 6
+    {
+      sentence: "Na hodině tělocviku nám začalo srdce rychleji ___.",
+      options: ["bít", "být"],
+      correct: "bít",
+      explain: "Srdce bije / tluče → měkké í.",
+    },
+    {
+      sentence: "Zítra by mělo ___ hezky a svítit sluníčko.",
+      options: ["být", "bít"],
+      correct: "být",
+      explain: "Vyjmenované slovo BÝT → tvrdé ý.",
+    },
+    {
+      sentence: "Když si chceš ___ jistý, zkontroluj si výsledek.",
+      options: ["být", "bít"],
+      correct: "být",
+      explain: "Vyjmenované slovo BÝT → tvrdé ý.",
+    },
+    {
+      sentence: "Poustevník si postavil skromný ___ v lese.",
+      options: ["příbytek", "příbitek"],
+      correct: "příbytek",
+      explain: "„příbytek“ je vyjmenované slovo / od BÝT.",
+    },
+    {
+      sentence: "Malý chlapec byl velmi ___ a všiml si každého detailu.",
+      options: ["bystrý", "bistrý"],
+      correct: "bystrý",
+      explain: "„bystrý“ je vyjmenované slovo po B.",
+    },
+    {
+      sentence: "Zimní krajinu přikryl čerstvý ___ sníh.",
+      options: ["bílý", "býlí"],
+      correct: "bílý",
+      explain: "Barva sněhu → „bílý“ (měkké í).",
+    },
   ],
 
+  /* ---------------- 2. TRUHLIČKY SLOV (třídění příbuzných slov) ---------------- */
   chests: [
     // Sada 1
     {
@@ -254,7 +379,7 @@ const BANK = {
       word: "bílkovina",
       options: ["BYLINA", "BÝT", "OBYČEJ", "🚫 Chyták (I/Í)"],
       correct: "🚫 Chyták (I/Í)",
-      explain: "Chyták! Souvisí se slovem bílý/bílek (měkké í).",
+      explain: "Chyták! Souvisí se slovem bílý / bílek (měkké í).",
     },
     {
       word: "kobylka",
@@ -311,73 +436,347 @@ const BANK = {
       correct: "🚫 Chyták (I/Í)",
       explain: "Chyták! Barva „bílý“ má měkké í.",
     },
+    // Sada 3
+    {
+      word: "nábytkář",
+      options: ["NÁBYTEK", "BYT", "DOBYTEK", "🚫 Chyták (I/Í)"],
+      correct: "NÁBYTEK",
+      explain: "„nábytkář“ je od slova NÁBYTEK.",
+    },
+    {
+      word: "dobytče",
+      options: ["DOBYTEK", "BÝK", "KOBYLA", "🚫 Chyták (I/Í)"],
+      correct: "DOBYTEK",
+      explain: "„dobytče“ je od slova DOBYTEK.",
+    },
+    {
+      word: "bidlo (na slepice)",
+      options: ["BYDLIT", "BYT", "OBYVATEL", "🚫 Chyták (I/Í)"],
+      correct: "🚫 Chyták (I/Í)",
+      explain: "Chyták! Tyč pro slepice má měkké i.",
+    },
+    {
+      word: "obyčejný",
+      options: ["OBYČEJ", "OBYVATEL", "BYSTRÝ", "🚫 Chyták (I/Í)"],
+      correct: "OBYČEJ",
+      explain: "„obyčejný“ je od slova OBYČEJ.",
+    },
+    {
+      word: "bytovka",
+      options: ["BYT", "NÁBYTEK", "BYDLIT", "🚫 Chyták (I/Í)"],
+      correct: "BYT",
+      explain: "„bytovka“ je od slova BYT.",
+    },
+    {
+      word: "bída",
+      options: ["BÝT", "BYLINA", "BYSTRÝ", "🚫 Chyták (I/Í)"],
+      correct: "🚫 Chyták (I/Í)",
+      explain: "Chyták! „bída“ má měkké í.",
+    },
+    // Sada 4
+    {
+      word: "zabydlet se",
+      options: ["BYDLIT", "OBYČEJ", "NÁBYTEK", "🚫 Chyták (I/Í)"],
+      correct: "BYDLIT",
+      explain: "„zabydlet se“ je od slova BYDLIT.",
+    },
+    {
+      word: "živobytí",
+      options: ["BÝT", "DOBYTEK", "OBYVATEL", "🚫 Chyták (I/Í)"],
+      correct: "BÝT",
+      explain: "„živobytí“ je od slova BÝT.",
+    },
+    {
+      word: "billiard",
+      options: ["BYSTRÝ", "BYLINA", "BÝK", "🚫 Chyták (I/Í)"],
+      correct: "🚫 Chyták (I/Í)",
+      explain: "Chyták! Cizí slovo „billiard“ má měkké i.",
+    },
+    {
+      word: "bystrozraký",
+      options: ["BYSTRÝ", "BÝT", "KOBYLA", "🚫 Chyták (I/Í)"],
+      correct: "BYSTRÝ",
+      explain: "„bystrozraký“ je od slova BYSTRÝ.",
+    },
+    {
+      word: "neobyvatelný",
+      options: ["OBYVATEL", "BYLINA", "DOBYTEK", "🚫 Chyták (I/Í)"],
+      correct: "OBYVATEL",
+      explain: "„neobyvatelný“ je od slova OBYVATEL.",
+    },
+    {
+      word: "bít (bubnovat)",
+      options: ["BÝT", "BYDLIT", "BYT", "🚫 Chyták (I/Í)"],
+      correct: "🚫 Chyták (I/Í)",
+      explain: "Chyták! „bít“ (tlouct) má měkké í.",
+    },
+    // Sada 5
+    {
+      word: "dobytkářství",
+      options: ["DOBYTEK", "BÝK", "OBYVATEL", "🚫 Chyták (I/Í)"],
+      correct: "DOBYTEK",
+      explain: "„dobytkářství“ je od slova DOBYTEK.",
+    },
+    {
+      word: "neobyčejně",
+      options: ["OBYČEJ", "BYSTRÝ", "NÁBYTEK", "🚫 Chyták (I/Í)"],
+      correct: "OBYČEJ",
+      explain: "„neobyčejně“ je od slova OBYČEJ.",
+    },
+    {
+      word: "nabít (mobil)",
+      options: ["BÝT", "BYDLIT", "BYT", "🚫 Chyták (I/Í)"],
+      correct: "🚫 Chyták (I/Í)",
+      explain: "Chyták! Doplnit energii („nabít“) má měkké í.",
+    },
+    {
+      word: "býkovec",
+      options: ["BÝK", "KOBYLA", "DOBYTEK", "🚫 Chyták (I/Í)"],
+      correct: "BÝK",
+      explain: "„býkovec“ je od slova BÝK.",
+    },
+    {
+      word: "nábytkový",
+      options: ["NÁBYTEK", "BYT", "OBYČEJ", "🚫 Chyták (I/Í)"],
+      correct: "NÁBYTEK",
+      explain: "„nábytkový“ je od slova NÁBYTEK.",
+    },
+    {
+      word: "bílek",
+      options: ["BYLINA", "BÝT", "BYSTRÝ", "🚫 Chyták (I/Í)"],
+      correct: "🚫 Chyták (I/Í)",
+      explain: "Chyták! Od barvy „bílý“ → měkké í.",
+    },
+    // Sada 6
+    {
+      word: "úbytek",
+      options: ["BÝT", "NÁBYTEK", "DOBYTEK", "🚫 Chyták (I/Í)"],
+      correct: "BÝT",
+      explain: "„úbytek“ je od slova BÝT.",
+    },
+    {
+      word: "býlí",
+      options: ["BYLINA", "BÝK", "BYSTRÝ", "🚫 Chyták (I/Í)"],
+      correct: "BYLINA",
+      explain: "„býlí“ souvisí se slovem BYLINA.",
+    },
+    {
+      word: "bidýlko",
+      options: ["BYDLIT", "BYT", "OBYČEJ", "🚫 Chyták (I/Í)"],
+      correct: "🚫 Chyták (I/Í)",
+      explain: "Chyták! Od slova „bidlo“ (tyč pro ptáky) → měkké i.",
+    },
+    {
+      word: "kobylí",
+      options: ["KOBYLA", "BÝK", "DOBYTEK", "🚫 Chyták (I/Í)"],
+      correct: "KOBYLA",
+      explain: "„kobylí“ je od slova KOBYLA.",
+    },
+    {
+      word: "bývalý",
+      options: ["BÝT", "BYDLIT", "OBYVATEL", "🚫 Chyták (I/Í)"],
+      correct: "BÝT",
+      explain: "„bývalý“ je od slova BÝT.",
+    },
+    {
+      word: "bílina",
+      options: ["BYLINA", "BYSTRÝ", "OBYČEJ", "🚫 Chyták (I/Í)"],
+      correct: "🚫 Chyták (I/Í)",
+      explain: "Chyták! „bílina“ má měkké í.",
+    },
   ],
 
+  /* ---------------- 3. HRADNÍ BLUDIŠTĚ (36 zcela unikátních dvojic!) ---------------- */
   maze: [
     // Sada 1
     {
-      good: "Náš soused je velmi bystrý.",
-      bad: "Náš soused je velmi bistrý.",
-      explain: "„bystrý“ je vyjmenované slovo po B.",
+      good: "Naši bývalí sousedé se odstěhovali do nového bytu.",
+      bad: "Babička se včera přestěhovala ze svého starého bitu.",
+      explain: "„bývalí“ (BÝT) i „bytu“ (BYT) mají tvrdé y.",
     },
     {
-      good: "V kurníku mají slepice dřevěné bidlo.",
-      bad: "V kurníku mají slepice dřevěné bydlo.",
-      explain: "Tyč pro slepice je „bidlo“ (měkké i).",
+      good: "Na louce se páslo stádo strakatého dobytka.",
+      bad: "Hospodář zahnal do chlívku zatoulané dobitče.",
+      explain: "„dobytka“ i „dobytče“ jsou od DOBYTEK → tvrdé y.",
     },
     {
-      good: "Na zahradě kvetou léčivé byliny.",
-      bad: "Na zahradě kvetou léčivé biliny.",
-      explain: "„bylina“ je vyjmenované slovo po B.",
+      good: "Dědeček vytesal pro slepice nové dřevěné bidlo.",
+      bad: "Slepice v kurníku vyletěly na vysoké bydlo.",
+      explain: "Tyč pro drůbež „bidlo“ → měkké i.",
     },
     {
-      good: "Ve stáji stála krásná hnědá kobyla.",
-      bad: "Ve stáji stála krásná hnědá kobila.",
-      explain: "„kobyla“ je vyjmenované slovo po B.",
+      good: "Bystrá veverka bleskově vyšplhala do koruny stromu.",
+      bad: "Horská bistrá říčka se klikatila hlubokým údolím.",
+      explain: "„bystrá“ (BYSTRÝ) → tvrdé y.",
     },
     {
-      good: "Princ jel na sněhově bílém koni.",
-      bad: "Princ jel na sněhově býlém koni.",
-      explain: "Barva „bílý“ má měkké í.",
+      good: "Babička nasušila na zimu voňavé léčivé byliny.",
+      bad: "U starého plotu rostlo jen vysoké bílí a bodláčí.",
+      explain: "„byliny“ i plevel „býlí“ mají tvrdé y.",
     },
     {
-      good: "Obyvatelé hradu oslavovali svátek.",
-      bad: "Obivatelé hradu oslavovali svátek.",
-      explain: "„obyvatel“ je vyjmenované slovo po B.",
+      good: "Na zimní obloze se vznášely bílé sněhové vločky.",
+      bad: "Kolem hradu projel rytíř na ušlechtilém býlém koni.",
+      explain: "Barva „bílý“ → měkké í.",
     },
     // Sada 2
     {
-      good: "Do pokoje jsme koupili nový nábytek.",
-      bad: "Do pokoje jsme koupili nový nábitek.",
-      explain: "„nábytek“ je vyjmenované slovo po B.",
+      good: "Truhlář vyrobil do zámeckého sálu dubový nábytek.",
+      bad: "Před odjezdem si nezapomeň nabýt mobilní telefon.",
+      explain: "„nábytek“ má tvrdé y; doplnit energii je „nabít“ (í).",
     },
     {
-      good: "Dědeček má doma velký dobytek.",
-      bad: "Dědeček má doma velký dobitek.",
-      explain: "„dobytek“ je vyjmenované slovo po B.",
+      good: "Na zelené louce cvrlikala malá luční kobylka.",
+      bad: "U cesty stál kamenný kobilí pomník z dávných dob.",
+      explain: "„kobylka“ i „kobylí“ (od KOBYLA) → tvrdé y.",
     },
     {
-      good: "Kluk si chtěl rychle nabít telefon.",
-      bad: "Kluk si chtěl rychle nabýt telefon.",
-      explain: "Doplnit energii → „nabít“ (měkké í).",
+      good: "Obyvatelé hradu dodržovali staré podzimní obyčeje.",
+      bad: "Zámecký pán dokázal dobít nedobytnou pevnost.",
+      explain: "„obyvatelé“ i „dobýt“ (získat hrad) → tvrdé y.",
     },
     {
-      good: "Na pastvě se procházel statný býk.",
-      bad: "Na pastvě se procházel statný bík.",
-      explain: "„býk“ je vyjmenované slovo po B.",
+      good: "V zoologické zahradě jsme pozorovali mohutného bizona.",
+      bad: "Kočí práskl koženým byčem a koně se rozjeli.",
+      explain: "„bizon“ i „bičem“ mají měkké i.",
     },
     {
-      good: "Dodržujeme starý velikonoční obyčej.",
-      bad: "Dodržujeme starý velikonoční običej.",
-      explain: "„obyčej“ je vyjmenované slovo po B.",
+      good: "Na pastvině se klidně pásl silný hnědý býk.",
+      bad: "V ohradě hlasitě zabučel mladý bíček.",
+      explain: "„býk“ i „býček“ → tvrdé ý.",
     },
     {
-      good: "Rytíři se pokusili dobýt pevnost.",
-      bad: "Rytíři se pokusili dobít pevnost.",
-      explain: "Obsadit pevnost → „dobýt“ (tvrdé ý).",
+      good: "Vlaštovky si pod střechou postavily nový příbytek.",
+      bad: "Veverka si v dutině stromu vystlala teplý příbitek.",
+      explain: "„příbytek“ → tvrdé y.",
+    },
+    // Sada 3
+    {
+      good: "Na hradě byl vyhlášen starodávný vánoční obyčej.",
+      bad: "V naší vesnici se slaví jeden hezký običej.",
+      explain: "„obyčej“ je vyjmenované slovo → tvrdé y.",
+    },
+    {
+      good: "Bystřina hlasitě šuměla přes hladké kameny.",
+      bad: "Přes údolí protéká dravá bistřina.",
+      explain: "„bystřina“ (od BYSTRÝ) → tvrdé y.",
+    },
+    {
+      good: "Rodina si koupila prostorný světlý byt.",
+      bad: "Hledáme nový velký bit v centru města.",
+      explain: "„byt“ je vyjmenované slovo → tvrdé y.",
+    },
+    {
+      good: "Chlapec nabyl při studiu mnoho užitečných vědomostí.",
+      bad: "Student chtěl nabít nové znalosti z dějepisu.",
+      explain: "Získat vědomosti = „nabýt“ → tvrdé ý.",
+    },
+    {
+      good: "Bílý papír ležel na dubovém stole.",
+      bad: "Na posteli ležel nový býlý polštář.",
+      explain: "Barva „bílý“ → měkké í.",
+    },
+    {
+      good: "Místní obyvatelé nás mile přivítali.",
+      bad: "Starousedlíci a obivatelé města slavili.",
+      explain: "„obyvatelé“ → tvrdé y.",
+    },
+    // Sada 4
+    {
+      good: "Musíš být trpělivý a nevzdávat se.",
+      bad: "Zvon na věži přestal být přesně v poledne.",
+      explain: "Zvon tluče/odbíjí („bít“) → měkké í.",
+    },
+    {
+      good: "Na louce se pásly dvě strakaté kobyly.",
+      bad: "Jezdec si osedlal rychlou hnědou kobilu.",
+      explain: "„kobyla“ → tvrdé y.",
+    },
+    {
+      good: "Včera jsme v obchodě vybírali novou postel a nábytek.",
+      bad: "Do nového pokoje jsme nastěhovali bílý nábitek.",
+      explain: "„nábytek“ → tvrdé y.",
+    },
+    {
+      good: "Naše kočka má bystré oči a vidí i ve tmě.",
+      bad: "Sova je známá jako velmi bistrý noční lovec.",
+      explain: "„bystrý“ → tvrdé y.",
+    },
+    {
+      good: "Myslivec opatrně nabil svou starou pušku.",
+      bad: "Lovec musel před výpravou nabýt zbraň.",
+      explain: "Vložit náboj = „nabít“ → měkké í.",
+    },
+    {
+      good: "Včelí úl byl plný pilného hmyzu.",
+      bad: "Na zahradě včera bil velký klid.",
+      explain: "Nacházel se = „byl“ → tvrdé y.",
+    },
+    // Sada 5
+    {
+      good: "Býložravci se živí výhradně trávou a listím.",
+      bad: "Jelen i srnec patří mezi známé bíložravce.",
+      explain: "Souvisí s BYLINA / BÝLÍ → tvrdé ý.",
+    },
+    {
+      good: "Nesmíš odbýt svůj domácí úkol jen tak narychlo.",
+      bad: "Žák chtěl úkol rychle odbít a utéct ven.",
+      explain: "Odfláknout práci = „odbýt“ → tvrdé ý.",
+    },
+    {
+      good: "Na věži odbily hodiny přesně pátou.",
+      bad: "Orloj v poledne hlasitě odbyly dvanáctkrát.",
+      explain: "Oznamovat čas = „odbily“ → měkké i.",
+    },
+    {
+      good: "Tesař přibil na plot novou dřevěnou laťku.",
+      bad: "Děda chtěl na zeď přibýt rodinný obraz.",
+      explain: "Připevnit hřebíkem = „přibít“ → měkké í.",
+    },
+    {
+      good: "V knihovně nám přibyly nové pohádkové knihy.",
+      bad: "Do třídy nám včera přibili dva noví žáci.",
+      explain: "Zvětšit množství = „přibyly“ → tvrdé y.",
+    },
+    {
+      good: "Včelař si postavil dřevěný příbytek na kraji lesa.",
+      bad: "Králík měl na zahradě nový příbitek.",
+      explain: "„příbytek“ → tvrdé y.",
+    },
+    // Sada 6
+    {
+      good: "Zámecké sklepení bylo plné starého harampádí.",
+      bad: "V noci v parku bilo úplné ticho.",
+      explain: "Existovalo = „bylo“ → tvrdé y.",
+    },
+    {
+      good: "Ptačí budka i bidýlko byly připraveny na jaro.",
+      bad: "Kanárek seděl spokojeně na dřevěném bydýlku.",
+      explain: "Tyč pro ptáky = „bidýlko“ → měkké i.",
+    },
+    {
+      good: "Srdce mi bilo radostí z vyhrané soutěže.",
+      bad: "Po běhu mi srdce bylo jako zvon.",
+      explain: "Srdce tluče = „bilo“ → měkké i.",
+    },
+    {
+      good: "V našem bytě máme nové bydliště od ledna.",
+      bad: "Na úřadě jsme nahlásili změnu bidliště.",
+      explain: "„bydliště“ (od BYDLIT) → tvrdé y.",
+    },
+    {
+      good: "Bylinný čaj s medem krásně voněl po celém domě.",
+      bad: "Babička nám uvařila horký bilinný čaj.",
+      explain: "„bylinný“ (od BYLINA) → tvrdé y.",
+    },
+    {
+      good: "Na obloze se objevila bílá holubice.",
+      bad: "Z komína stoupal hustý býlý kouř.",
+      explain: "Barva „bílý“ → měkké í.",
     },
   ],
 
+  /* ---------------- 4. DETEKTIVNÍ LUPA (lovec chyb ve větě) ---------------- */
   loupe: [
     // Sada 1
     {
@@ -453,8 +852,157 @@ const BANK = {
       fix: "obyvatelé",
       explain: "„obyvatel“ je vyjmenované slovo po B.",
     },
+    // Sada 3
+    {
+      tokens: ["Koupili", "jsme", "nový", "bit."],
+      errIdx: 3,
+      fix: "byt.",
+      explain: "„byt“ je vyjmenované slovo po B.",
+    },
+    {
+      tokens: ["Kolem", "teče", "horská", "bistřina."],
+      errIdx: 3,
+      fix: "bystřina.",
+      explain: "„bystřina“ (od BYSTRÝ) → tvrdé y.",
+    },
+    {
+      tokens: ["Na", "zahradě", "roste", "bílí."],
+      errIdx: 3,
+      fix: "býlí.",
+      explain: "Plevel „býlí“ → tvrdé ý.",
+    },
+    {
+      tokens: ["Sedlák", "vyhnal", "ven", "dobitek."],
+      errIdx: 3,
+      fix: "dobytek.",
+      explain: "„dobytek“ je vyjmenované slovo po B.",
+    },
+    {
+      tokens: ["Kočí", "práskl", "koženým", "byčem."],
+      errIdx: 3,
+      fix: "bičem.",
+      explain: "„bič“ má měkké i.",
+    },
+    {
+      tokens: ["Děda", "nechce", "úkol", "odbít."],
+      errIdx: 3,
+      fix: "odbýt.",
+      explain: "Udělat nedbale → „odbýt“ (tvrdé ý).",
+    },
+    // Sada 4
+    {
+      tokens: ["Veverka", "má", "teplý", "příbitek."],
+      errIdx: 3,
+      fix: "příbytek.",
+      explain: "„příbytek“ → tvrdé y.",
+    },
+    {
+      tokens: ["V", "noci", "bilo", "velké", "ticho."],
+      errIdx: 2,
+      fix: "bylo",
+      explain: "Nacházelo se → „bylo“ (tvrdé y).",
+    },
+    {
+      tokens: ["Hodiny", "právě", "odbyli", "půlnoc."],
+      errIdx: 2,
+      fix: "odbily",
+      explain: "Hodiny odbíjejí → měkké i.",
+    },
+    {
+      tokens: ["V", "trávě", "skáče", "kobilka."],
+      errIdx: 3,
+      fix: "kobylka.",
+      explain: "„kobylka“ (od KOBYLA) → tvrdé y.",
+    },
+    {
+      tokens: ["Jelen", "je", "velký", "bíložravec."],
+      errIdx: 3,
+      fix: "býložravec.",
+      explain: "Od BYLINA / BÝLÍ → tvrdé ý.",
+    },
+    {
+      tokens: ["V", "kléci", "je", "nové", "bydýlko."],
+      errIdx: 4,
+      fix: "bidýlko.",
+      explain: "Od „bidlo“ (tyč) → měkké i.",
+    },
+    // Sada 5
+    {
+      tokens: ["Musíme", "nahlásit", "změnu", "bidliště."],
+      errIdx: 3,
+      fix: "bydliště.",
+      explain: "Od BYDLIT → tvrdé y.",
+    },
+    {
+      tokens: ["Srdce", "mi", "radostí", "bylo."],
+      errIdx: 3,
+      fix: "bilo.",
+      explain: "Srdce tluče → měkké i.",
+    },
+    {
+      tokens: ["Na", "hrad", "přibili", "noví", "hosté."],
+      errIdx: 2,
+      fix: "přibyli",
+      explain: "Přišli navíc → tvrdé y.",
+    },
+    {
+      tokens: ["Tesař", "chtěl", "přibýt", "prkno."],
+      errIdx: 2,
+      fix: "přibít",
+      explain: "Hřebíkem → měkké í.",
+    },
+    {
+      tokens: ["Na", "stole", "leží", "býlý", "ubrus."],
+      errIdx: 3,
+      fix: "bílý",
+      explain: "Barva „bílý“ → měkké í.",
+    },
+    {
+      tokens: ["Uvařili", "jsme", "bilinkový", "čaj."],
+      errIdx: 2,
+      fix: "bylinkový",
+      explain: "Od BYLINA → tvrdé y.",
+    },
+    // Sada 6
+    {
+      tokens: ["Na", "úřadě", "je", "bývalý", "učitel."],
+      errIdx: 3,
+      fix: "bývalý",
+      explain: "Správně! Od BÝT → tvrdé ý.",
+    },
+    {
+      tokens: ["Mladý", "bíček", "hlasitě", "bučí."],
+      errIdx: 1,
+      fix: "býček",
+      explain: "Od BÝK → tvrdé ý.",
+    },
+    {
+      tokens: ["V", "dešti", "v", "sudu", "přibilo", "vody."],
+      errIdx: 4,
+      fix: "přibylo",
+      explain: "Je jí víc → tvrdé y.",
+    },
+    {
+      tokens: ["Kovář", "byl", "kladivem", "do", "kovadliny."],
+      errIdx: 1,
+      fix: "bil",
+      explain: "Tloukl kladivem → měkké i.",
+    },
+    {
+      tokens: ["Zažili", "jsme", "neobičejný", "výlet."],
+      errIdx: 2,
+      fix: "neobyčejný",
+      explain: "Od OBYČEJ → tvrdé y.",
+    },
+    {
+      tokens: ["Na", "louce", "stálo", "dřevěné", "obidli."],
+      errIdx: 4,
+      fix: "obydlí.",
+      explain: "Od BYDLIT → tvrdé y.",
+    },
   ],
 
+  /* ---------------- 5. KOUZELNÁ VÁHA (hádanky) ---------------- */
   scale: [
     // Sada 1
     {
@@ -530,6 +1078,154 @@ const BANK = {
       correct: "dobýt",
       explain: "„dobýt“ (tvrdé ý) souvisí se slovem být.",
     },
+    // Sada 3
+    {
+      question: "Dům nebo byt, ve kterém někdo bydlí:",
+      options: ["příbytek", "příbitek", "bidlo"],
+      correct: "příbytek",
+      explain: "„příbytek“ souvisí s BYDLIT → tvrdé y.",
+    },
+    {
+      question: "Doplnit energii do vybitého mobilu:",
+      options: ["nabít", "nabýt", "přibýt"],
+      correct: "nabít",
+      explain: "Doplnit energii → „nabít“ (měkké í).",
+    },
+    {
+      question: "Drobný zelený skákající hmyz na louce:",
+      options: ["kobylka", "kobilka", "bizon"],
+      correct: "kobylka",
+      explain: "„kobylka“ souvisí s KOBYLA → tvrdé y.",
+    },
+    {
+      question: "Udělat domácí úkol narychlo a nedbale:",
+      options: ["odbýt", "odbít", "nabýt"],
+      correct: "odbýt",
+      explain: "Odfláknout práci = „odbýt“ → tvrdé ý.",
+    },
+    {
+      question: "Samec domácího tura (krávy):",
+      options: ["býk", "bík", "kobyla"],
+      correct: "býk",
+      explain: "„býk“ je vyjmenované slovo po B.",
+    },
+    {
+      question: "Velmi chytrý a pohotový detektiv:",
+      options: ["bystrý", "bistrý", "bílý"],
+      correct: "bystrý",
+      explain: "„bystrý“ je vyjmenované slovo po B.",
+    },
+    // Sada 4
+    {
+      question: "Barva čerstvého sněhu nebo mléka:",
+      options: ["bílá", "býlá", "býlí"],
+      correct: "bílá",
+      explain: "Barva „bílá“ má měkké í.",
+    },
+    {
+      question: "Upevnit prkno pomocí kladiva a hřebíku:",
+      options: ["přibít", "přibýt", "dobýt"],
+      correct: "přibít",
+      explain: "Připevnit tlučením = „přibít“ → měkké í.",
+    },
+    {
+      question: "Peníze, jídlo a věci potřebné k životu:",
+      options: ["živobytí", "živobití", "bidlo"],
+      correct: "živobytí",
+      explain: "Souvisí se slovem BÝT → tvrdé y.",
+    },
+    {
+      question: "Řemeslník, který vyrábí skříně a stoly:",
+      options: ["nábytkář", "nábitkář", "býložravec"],
+      correct: "nábytkář",
+      explain: "Od NÁBYTEK → tvrdé y.",
+    },
+    {
+      question: "Když je v potoce po dešti víc vody:",
+      options: ["přibýt", "přibít", "bít"],
+      correct: "přibýt",
+      explain: "Zvětšit množství = „přibýt“ → tvrdé ý.",
+    },
+    {
+      question: "Předmět, kterým kočí poháněl koně:",
+      options: ["bič", "byč", "býk"],
+      correct: "bič",
+      explain: "„bič“ má měkké i.",
+    },
+    // Sada 5
+    {
+      question: "Člověk, který už dříve na místě pracoval:",
+      options: ["bývalý", "bívalý", "bílý"],
+      correct: "bývalý",
+      explain: "Od BÝT → tvrdé ý.",
+    },
+    {
+      question: "Dům s mnoha byty pro více rodin:",
+      options: ["bytovka", "bitovka", "bidlo"],
+      correct: "bytovka",
+      explain: "Od BYT → tvrdé y.",
+    },
+    {
+      question: "Něco vzácného, zvláštního, ne běžného:",
+      options: ["neobyčejné", "neobičejné", "bílina"],
+      correct: "neobyčejné",
+      explain: "Od OBYČEJ → tvrdé y.",
+    },
+    {
+      question: "Co dělají hodiny, když oznamují poledne:",
+      options: ["odbít", "odbýt", "být"],
+      correct: "odbít",
+      explain: "Hodiny oznamují čas = „odbít“ → měkké í.",
+    },
+    {
+      question: "Část vajíčka, která po uvaření zbělá:",
+      options: ["bílek", "býlek", "bylina"],
+      correct: "bílek",
+      explain: "Od barvy BÍLÝ → měkké í.",
+    },
+    {
+      question: "Mládě nebo malý býk:",
+      options: ["býček", "bíček", "bizon"],
+      correct: "býček",
+      explain: "Od BÝK → tvrdé ý.",
+    },
+    // Sada 6
+    {
+      question: "Ostrov, na kterém nikdo nemůže žít:",
+      options: ["neobyvatelný", "neobivatelný", "bystrý"],
+      correct: "neobyvatelný",
+      explain: "Od OBYVATEL → tvrdé y.",
+    },
+    {
+      question: "Horký nápoj ze sušených léčivých rostlin:",
+      options: ["bylinkový čaj", "bilinkový čaj", "bílý čaj"],
+      correct: "bylinkový čaj",
+      explain: "Od BYLINA → tvrdé y.",
+    },
+    {
+      question: "Člověk, který má velmi ostrý zrak:",
+      options: ["bystrozraký", "bistrozraký", "bílý"],
+      correct: "bystrozraký",
+      explain: "Od BYSTRÝ → tvrdé y.",
+    },
+    {
+      question: "Všichni lidé žijící v jednom státě:",
+      options: ["obyvatelstvo", "obivatelstvo", "dobytek"],
+      correct: "obyvatelstvo",
+      explain: "Od OBYVATEL → tvrdé y.",
+    },
+    {
+      question: "Dřevěná tyčka v ptačí kleci:",
+      options: ["bidýlko", "bydýlko", "bydliště"],
+      correct: "bidýlko",
+      explain: "Od BIDLO (tyč) → měkké i.",
+    },
+    {
+      question: "Nepotřebný plevel na zahradě:",
+      options: ["býlí", "bílí", "bílý"],
+      correct: "býlí",
+      explain: "Od BYLINA → tvrdé ý.",
+    },
   ],
 };
 
@@ -572,9 +1268,15 @@ function buildTaskPool(discipline, setIdx) {
   }
 
   const list = mapTyped(discipline, BANK[discipline] || []);
-  const start = setIdx * 6;
-  const slice = list.slice(start, start + 6);
-  return shuffle(slice.length ? slice : list.slice(0, 6));
+
+  // 7. sada (index 6) = náhodný výběr 6 úloh z prvních 6 sad
+  if (setIdx === RANDOM_SET_IDX) {
+    return shuffle(list).slice(0, TASKS_PER_SET);
+  }
+
+  const start = setIdx * TASKS_PER_SET;
+  const slice = list.slice(start, start + TASKS_PER_SET);
+  return shuffle(slice.length ? slice : list.slice(0, TASKS_PER_SET));
 }
 
 function renderSetSelector(discipline) {
@@ -584,8 +1286,7 @@ function renderSetSelector(discipline) {
     el.innerHTML = "";
     return;
   }
-  const totalSets = Math.ceil((BANK[discipline]?.length || 6) / 6);
-  el.innerHTML = Array.from({ length: totalSets }, (_, i) => i)
+  const fixedButtons = Array.from({ length: TOTAL_FIXED_SETS }, (_, i) => i)
     .map(
       (i) => `
       <button
@@ -597,6 +1298,18 @@ function renderSetSelector(discipline) {
       </button>`,
     )
     .join("");
+
+  const randomBtn = `
+    <button
+      type="button"
+      class="set-pill-btn ${trainerState.setIdx === RANDOM_SET_IDX ? "active" : ""}"
+      style="border-color: #0284c7;"
+      onclick="startDiscipline('${discipline}', ${RANDOM_SET_IDX})"
+    >
+      🎲 Náhodný výběr
+    </button>`;
+
+  el.innerHTML = fixedButtons + randomBtn;
 }
 
 function startDiscipline(discipline, setIdx = 0) {
@@ -627,13 +1340,19 @@ function startDiscipline(discipline, setIdx = 0) {
   renderCurrentTask();
 
   if (GOOGLE_SHEET_URL) {
-    const setLabel = discipline === "mix" ? "" : ` – Sada ${setIdx + 1}`;
+    const setLabel =
+      discipline === "mix"
+        ? ""
+        : setIdx === RANDOM_SET_IDX
+          ? " – Náhodný výběr"
+          : ` – Sada ${setIdx + 1}`;
     fetch(GOOGLE_SHEET_URL, {
       method: "POST",
       mode: "no-cors",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify({
         event: "start_game",
+        sessionId: trainerState.sessionId,
         code: trainerState.classCode || "Volná hra",
         name: trainerState.playerName,
         modeLabel: `Trenažér po B – ${meta.title}${setLabel}`,
@@ -698,6 +1417,51 @@ function renderTrainerMazeSvg(cur, totalSteps) {
     <circle cx="${pad + cc[0] * cell + cell / 2}" cy="${pad + cc[1] * cell + cell / 2}" r="14" fill="#fff" stroke="#d97706" stroke-width="2.5" />
     <text x="${pad + cc[0] * cell + cell / 2}" y="${pad + cc[1] * cell + cell / 2 + 5}" text-anchor="middle" font-size="16">👑</text>
   </svg>`;
+}
+
+/* === SVG VÁHA PRO 5. KOMNATU (stejná jako v domácí aplikaci) === */
+function renderTrainerScaleSvg(angle, isBalanced, rightWord) {
+  return `
+    <svg viewBox="0 0 560 225" class="modern-scale-svg" style="width:100%;max-width:520px;margin:0 auto;display:block;" aria-label="Rovnoramenná hradní váha">
+      <defs>
+        <linearGradient id="trBrassGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#fde68a" />
+          <stop offset="45%" stop-color="#d97706" />
+          <stop offset="100%" stop-color="#78350f" />
+        </linearGradient>
+        <linearGradient id="trWoodBase" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#854d27" />
+          <stop offset="100%" stop-color="#451a03" />
+        </linearGradient>
+        <radialGradient id="trWeightBag" cx="40%" cy="35%" r="65%">
+          <stop offset="0%" stop-color="#ffffff" />
+          <stop offset="70%" stop-color="#fef3c7" />
+          <stop offset="100%" stop-color="#e7d3a8" />
+        </radialGradient>
+      </defs>
+      <rect x="165" y="192" width="230" height="20" rx="10" fill="url(#trWoodBase)" stroke="#fbbf24" stroke-width="2" />
+      <rect x="200" y="180" width="160" height="14" rx="7" fill="url(#trBrassGrad)" />
+      <rect x="271" y="48" width="18" height="134" rx="8" fill="url(#trBrassGrad)" stroke="#78350f" stroke-width="1.5" />
+      <circle cx="280" cy="40" r="13" fill="url(#trBrassGrad)" stroke="#fef3c7" stroke-width="2" />
+      <polygon points="280,16 273,28 287,28" fill="${isBalanced ? "#22c55e" : "#f59e0b"}" />
+      <g id="tr-scale-beam" transform="translate(280, 60) rotate(${angle})" style="transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);">
+        <rect x="-185" y="-6" width="370" height="12" rx="6" fill="url(#trBrassGrad)" stroke="#78350f" stroke-width="1.5" />
+        <circle cx="0" cy="0" r="11" fill="#fef3c7" stroke="#b45309" stroke-width="3" />
+        <g id="tr-scale-left" transform="translate(-165, 0) rotate(${-angle})" style="transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);">
+          <line x1="0" y1="0" x2="-48" y2="72" stroke="#d97706" stroke-width="2.5" />
+          <line x1="0" y1="0" x2="48" y2="72" stroke="#d97706" stroke-width="2.5" />
+          <path d="M-36,70 C-44,40 -26,20 -12,20 L12,20 C26,20 44,40 36,70 Z" fill="url(#trWeightBag)" stroke="#b45309" stroke-width="2" />
+          <text y="49" text-anchor="middle" font-size="13" font-weight="900" fill="#78350f">Hádanka</text>
+          <path d="M-56,72 Q0,88 56,72 Z" fill="url(#trBrassGrad)" stroke="#78350f" stroke-width="1.5" />
+        </g>
+        <g id="tr-scale-right" transform="translate(165, 0) rotate(${-angle})" style="transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);">
+          <line x1="0" y1="0" x2="-48" y2="72" stroke="#d97706" stroke-width="2.5" />
+          <line x1="0" y1="0" x2="48" y2="72" stroke="#d97706" stroke-width="2.5" />
+          <text id="tr-scale-right-text" y="54" text-anchor="middle" font-size="13.5" font-weight="800" fill="#78350f">${rightWord}</text>
+          <path d="M-56,72 Q0,88 56,72 Z" fill="url(#trBrassGrad)" stroke="#78350f" stroke-width="1.5" />
+        </g>
+      </g>
+    </svg>`;
 }
 
 function renderCurrentTask() {
@@ -783,31 +1547,23 @@ function renderCurrentTask() {
   } else if (task.type === "scale") {
     const opts = shuffle(task.options);
     content.innerHTML = `
-      <div class="scale-arena" style="margin: 0 auto;">
-        <div class="scale-riddle-card">
-          <div class="step-counter">Hádanka ke Kouzelné váze</div>
-          <div class="scale-riddle-text">${task.question}</div>
-        </div>
-        <div class="scale-img-wrap">
-          <img
-            src="vaha.png"
-            alt="Kouzelná váha"
-            class="real-scale-img"
-            onerror="this.style.display='none'"
-          />
-          <div class="scale-pan-label" id="trainer-scale-label">?</div>
-        </div>
-        <div class="scale-sacks-row">
-          ${opts
-            .map(
-              (opt) => `
-            <button class="flour-sack-btn" data-opt="${opt}" onclick="handleScaleChoice(this, '${opt}')">
-              ⚖️ ${opt}
-            </button>`,
-            )
-            .join("")}
-        </div>
-      </div>`;
+    <div class="scale-arena" style="margin: 0 auto; text-align: center;">
+      <div class="scale-riddle-card" style="margin-bottom: 12px;">
+        <div class="step-counter">Hádanka ke Kouzelné váze</div>
+        <div class="scale-riddle-text">${task.question}</div>
+      </div>
+      ${renderTrainerScaleSvg(-11, false, "???")}
+      <div class="trainer-options-grid" style="margin-top: 14px;">
+        ${opts
+          .map(
+            (opt) => `
+          <button class="trainer-choice-btn" data-opt="${opt}" onclick="handleScaleChoice(this, '${opt}')">
+            ⚖️ ${opt}
+          </button>`,
+          )
+          .join("")}
+      </div>
+    </div>`;
   }
 }
 
@@ -860,11 +1616,22 @@ function handleScaleChoice(btnEl, picked) {
   if (trainerState.answered) return;
   const task = trainerState.tasks[trainerState.idx];
   const isOk = picked === task.correct;
-  const panLabel = document.getElementById("trainer-scale-label");
 
-  if (panLabel) {
-    panLabel.textContent = picked;
-    panLabel.classList.add(isOk ? "is-balanced" : "is-wrong");
+  const beam = document.getElementById("tr-scale-beam");
+  const leftPan = document.getElementById("tr-scale-left");
+  const rightPan = document.getElementById("tr-scale-right");
+  const rightText = document.getElementById("tr-scale-right-text");
+  const angle = isOk ? 0 : 11;
+
+  if (beam)
+    beam.setAttribute("transform", `translate(280, 60) rotate(${angle})`);
+  if (leftPan)
+    leftPan.setAttribute("transform", `translate(-165, 0) rotate(${-angle})`);
+  if (rightPan)
+    rightPan.setAttribute("transform", `translate(165, 0) rotate(${-angle})`);
+  if (rightText) {
+    rightText.textContent = picked;
+    rightText.setAttribute("fill", isOk ? "#15803d" : "#dc2626");
   }
 
   document
@@ -966,8 +1733,8 @@ function showTrainerSummary() {
   }
 
   const totalStars = updateStarsBar();
-  const totalSets = Math.ceil((BANK[trainerState.discipline]?.length || 6) / 6);
-  const nextSet = (trainerState.setIdx + 1) % totalSets;
+  const isRandomSet = trainerState.setIdx === RANDOM_SET_IDX;
+  const nextSet = (trainerState.setIdx + 1) % TOTAL_FIXED_SETS;
 
   let medal = "🌟";
   let msg = "Skvělá práce! Vyjmenovaná slova po B máš v malíčku!";
@@ -989,6 +1756,13 @@ function showTrainerSummary() {
 
   playSuccess();
 
+  const nextActionBtn =
+    trainerState.discipline === "mix"
+      ? ""
+      : isRandomSet
+        ? `<button class="btn-primary" onclick="startDiscipline('${trainerState.discipline}', ${RANDOM_SET_IDX})">🎲 Další náhodný mix</button>`
+        : `<button class="btn-primary" onclick="startDiscipline('${trainerState.discipline}', ${nextSet})">➡ Další sada (Sada ${nextSet + 1})</button>`;
+
   document.getElementById("arena-content").innerHTML = `
     <div style="text-align: center; padding: 16px 8px;">
       <div style="font-size: 3.4rem; margin-bottom: 8px;">${medal}</div>
@@ -1000,11 +1774,7 @@ function showTrainerSummary() {
         <span class="pill-stat">⭐ Hvězdičky: ${totalStars} / 5</span>
       </div>
       <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
-        ${
-          trainerState.discipline !== "mix"
-            ? `<button class="btn-primary" onclick="startDiscipline('${trainerState.discipline}', ${nextSet})">➡ Další sada (Sada ${nextSet + 1})</button>`
-            : ""
-        }
+        ${nextActionBtn}
         <button class="btn-wood" onclick="startDiscipline('${trainerState.discipline}', ${trainerState.setIdx})">
           🔄 Zkusit znovu
         </button>
