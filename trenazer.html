@@ -206,6 +206,13 @@
       <div class="top-actions">
         <span id="player-badge" class="player-tag">Detektiv</span>
         <button
+          class="btn-wood btn-small"
+          onclick="finishTrainer()"
+          title="Uložit výsledky a zobrazit diplom"
+        >
+          🏆 Diplom
+        </button>
+        <button
           id="btn-sound"
           class="btn-wood btn-small"
           onclick="toggleSound()"
@@ -353,6 +360,18 @@
           <span class="pin-label">5. Kouzelná váha</span>
           <span class="pin-check hidden">✔</span>
         </button>
+
+        <button
+          class="map-pin"
+          id="tpin-diploma"
+          style="top: 82%; left: 50%"
+          onclick="finishTrainer()"
+        >
+          <div class="pin-circle">
+            <span style="font-size: 2.2rem">🏆</span>
+          </div>
+          <span class="pin-label">🏆 Ukončit a zobrazit diplom</span>
+        </button>
       </div>
     </section>
 
@@ -391,7 +410,41 @@
         </div>
       </main>
     </section>
-
+    <!-- 3. VÍTĚZNÝ DIPLOM TRENAŽÉRU PO B -->
+    <section id="trainer-victory" class="screen intro-hero hidden">
+      <div class="intro-overlay"></div>
+      <div class="diploma-card">
+        <div style="font-size: 3rem; margin-bottom: 6px">🏆</div>
+        <h2>Skvělý trénink na hradě!</h2>
+        <p style="font-weight: 700; color: #475569">
+          Diplom z domácího trenažéru vyjmenovaných slov po B
+        </p>
+        <div id="diploma-name" class="diploma-player">Detektiv</div>
+        <p style="margin: 10px 0 18px; line-height: 1.5">
+          Poctivě jsi procvičil vyjmenovaná a příbuzná slova po
+          <strong>B</strong> ve všech komnatách hradu.
+        </p>
+        <div
+          id="diploma-stats"
+          style="font-weight: 800; color: #166534; margin-bottom: 18px"
+        ></div>
+        <div
+          style="
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+          "
+        >
+          <button class="btn-wood" onclick="window.print()">
+            🖨️ Vytisknout diplom
+          </button>
+          <button class="btn-primary" onclick="backToTrainerMap()">
+            Pokračovat v tréninku ⭐
+          </button>
+        </div>
+      </div>
+    </section>
     <script src="trenazer.js"></script>
   </body>
 </html>

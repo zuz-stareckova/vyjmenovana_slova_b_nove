@@ -1805,3 +1805,29 @@ window.addEventListener("DOMContentLoaded", () => {
       : trainerState.playerName;
   }
 });
+
+function finishTrainer() {
+  document.getElementById("trainer-menu").classList.add("hidden");
+  document.getElementById("trainer-screen").classList.add("hidden");
+  document.getElementById("top-bar").classList.add("hidden");
+  document.getElementById("trainer-victory").classList.remove("hidden");
+
+  // Jméno hráče
+  document.getElementById("diploma-name").textContent =
+    trainerState.playerName || "Detektiv";
+
+  // Počet hvězdiček na diplomu
+  const totalStars = updateStarsBar();
+  const statsEl = document.getElementById("diploma-stats");
+  if (statsEl) {
+    statsEl.innerHTML = `⭐ Nasbírané hvězdičky z komnat: <strong>${totalStars} / 5</strong>`;
+  }
+
+  playSuccess();
+}
+
+function backToTrainerMap() {
+  document.getElementById("trainer-victory").classList.add("hidden");
+  document.getElementById("top-bar").classList.remove("hidden");
+  document.getElementById("trainer-menu").classList.remove("hidden");
+}

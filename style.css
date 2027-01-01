@@ -1136,3 +1136,33 @@ h3 {
 .flour-sack-btn:focus {
   outline: none;
 }
+
+/* === PULZOVÁNÍ FINÁLNÍHO TLAČÍTKA NA MAPĚ === */
+@keyframes pulse-diploma {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.7));
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.09);
+    filter: drop-shadow(0 0 18px rgba(251, 191, 36, 1));
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.7));
+  }
+}
+
+#tpin-diploma,
+#pin-chest {
+  animation: pulse-diploma 2s infinite ease-in-out;
+  z-index: 15;
+}
+
+/* Po najetí myší se pulzování zastaví, aby se na něj dobře klikalo */
+#tpin-diploma:hover,
+#pin-chest:hover {
+  animation: none;
+  transform: translate(-50%, -50%) scale(1.12);
+  filter: drop-shadow(0 0 22px rgba(251, 191, 36, 1));
+}
